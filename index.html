@@ -15,15 +15,19 @@
 <body>
 <header><h1>Italiano <span>· Español</span></h1></header>
 <main>
-<nav><button data-tab="list" class="active">Parole</button><button data-tab="cards">Flashcards</button><button data-tab="quiz">Quiz</button><button data-tab="add">+ Aggiungi</button></nav>
+<nav><button data-tab="list" class="active">Parole</button><button data-tab="frasi">Frasi</button><button data-tab="cognati">Cognati</button><button data-tab="cards">Flashcards</button><button data-tab="quiz">Quiz</button><button data-tab="add">+ Aggiungi</button></nav>
 <section id="list"><input id="search" placeholder="Cerca una parola…" aria-label="Cerca"><select id="category" aria-label="Categoria"></select><div id="count" class="muted"></div><div id="words"></div></section>
 <section id="cards" hidden><div class="panel" id="card"></div></section>
 <section id="quiz" hidden><div class="panel" id="question"></div></section>
 <section id="add" hidden><div class="panel"><form id="addForm"><label for="italian">Italiano</label><input id="italian" required><label for="spanish">Español</label><input id="spanish" required><label for="cat">Categoria</label><input id="cat" placeholder="Generale"><button class="primary" type="submit">Aggiungi parola</button><div id="status" role="status" class="muted"></div></form></div></section>
+<section id="frasi" hidden><input id="frasiSearch" placeholder="Cerca una frase…" aria-label="Cerca una frase"><select id="frasiCategory" aria-label="Categoria frasi"></select><div id="frasiCount" class="muted"></div><div id="frasiList"></div></section>
+<section id="cognati" hidden><input id="cognatiSearch" placeholder="Cerca una parola…" aria-label="Cerca cognati"><select id="cognatiCategory" aria-label="Categoria cognati"></select><div id="cognatiCount" class="muted"></div><div id="cognatiList"></div></section>
 </main>
 <script>window.wordPacks=window.wordPacks||[];</script>
 <script src="words_base.js"></script>
 <script src="words_extra.js"></script>
+<script src="frasi.js"></script>
+<script src="cognati.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), KEY='it_es_words_v2';
@@ -42,16 +46,15 @@ function btn(t,fn,cls=''){const b=node('button',cls,t);b.onclick=fn;return b;}
 function renderCard(){const p=$('card');p.replaceChildren();if(!words.length){p.textContent='Nessuna parola';return}cardIndex=(cardIndex+words.length)%words.length;const w=words[cardIndex];p.append(node('div','muted',`${cardIndex+1} / ${words.length}`),node('div','it',w.it),sound(w),node('div','es',revealed?w.es:'—'));const a=node('div','actions');a.append(btn('←',()=>{cardIndex--;revealed=false;renderCard()}),btn(revealed?'Nascondi':'Mostra',()=>{revealed=!revealed;renderCard()},'primary'),btn('→',()=>{cardIndex++;revealed=false;renderCard()}));p.append(a);}
 function renderQuiz(){const p=$('question');p.replaceChildren();if(!words.length){p.textContent='Nessuna parola';return}const pool=words.filter(w=>!$('category').value||w.cat===$('category').value);if(!pool.length){p.textContent='Nessuna parola';return}const previous=quizWord;const candidates=pool.filter(w=>w!==previous);quizWord=(candidates.length?candidates:pool)[Math.floor(Math.random()*(candidates.length||pool.length))];const current=quizWord;p.append(node('div','muted','Scegli la traduzione'),node('div','it',current.it),sound(current));const valid=new Set(words.filter(w=>w.it.toLowerCase()===current.it.toLowerCase()).map(w=>w.es));const opts=[current.es,...[...new Set(words.map(w=>w.es).filter(s=>!valid.has(s)))].sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);const feedback=node('div','feedback');feedback.setAttribute('role','status');const next=btn('Avanti →',renderQuiz,'primary');next.disabled=true;const buttons=[];opts.forEach(o=>{const b=btn(o,()=>{const ok=o===current.es;buttons.forEach(({button,value})=>{button.disabled=true;if(value===current.es){button.classList.add('correct');button.textContent='✓  '+value}else if(value===o){button.classList.add('wrong');button.textContent='✗  '+value}});feedback.classList.add(ok?'correct':'wrong');feedback.textContent=ok?'Ottimo! Risposta corretta':'Risposta corretta: '+current.es;next.disabled=false;},'choice');buttons.push({button:b,value:o});p.append(b)});p.append(feedback,next);}
 
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.tab);if(b.dataset.tab==='cards')renderCard();if(b.dataset.tab==='quiz')renderQuiz();});
-$('search').oninput=renderList;$('category').onchange=renderList;
+function fillDataCategories(selectId,data,field){const s=$(selectId);if(!s)return;s.replaceChildren(new Option('Tutte le categorie',''));[...new Set(data.map(x=>String(x[field]||'Generale')))].sort((a,b)=>a.localeCompare(b,'it',{numeric:true,sensitivity:'base'})).forEach(c=>s.add(new Option(c,c)));}
+function makeEntry(it,es,withSound=false){const r=node('article','word'),t=node('div','terms');t.append(node('div','it',it),node('div','es',es));r.append(t);if(withSound)r.append(sound({it}));return r;}
+function renderFrasi(){const data=Array.isArray(window.frasi)?window.frasi:[],q=$('frasiSearch').value.trim().toLowerCase(),c=$('frasiCategory').value;const list=data.filter(x=>(!c||x.category===c)&&(!q||String(x.it||'').toLowerCase().includes(q)||String(x.es||'').toLowerCase().includes(q)));$('frasiCount').textContent=list.length+' frasi';const frag=document.createDocumentFragment();list.forEach(x=>frag.append(makeEntry(x.it||'',x.es||'',true)));$('frasiList').replaceChildren(frag);if(!list.length)$('frasiList').append(node('p','muted','Nessuna frase trovata.'));}
+function renderCognati(){const data=Array.isArray(window.cognati)?window.cognati:[],q=$('cognatiSearch').value.trim().toLowerCase(),c=$('cognatiCategory').value;const list=data.filter(x=>(!c||x.category===c)&&(!q||String(x.it||'').toLowerCase().includes(q)||String(x.es||'').toLowerCase().includes(q)));$('cognatiCount').textContent=list.length+' cognati';const frag=document.createDocumentFragment();list.forEach(x=>frag.append(makeEntry(x.it||'',x.es||'',true)));$('cognatiList').replaceChildren(frag);if(!list.length)$('cognatiList').append(node('p','muted','Nessuna parola trovata.'));}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.tab);if(b.dataset.tab==='cards')renderCard();if(b.dataset.tab==='quiz')renderQuiz();if(b.dataset.tab==='frasi')renderFrasi();if(b.dataset.tab==='cognati')renderCognati();});
+$('search').oninput=renderList;$('category').onchange=renderList;$('frasiSearch').oninput=renderFrasi;$('frasiCategory').onchange=renderFrasi;$('cognatiSearch').oninput=renderCognati;$('cognatiCategory').onchange=renderCognati;
+
 $('addForm').onsubmit=e=>{e.preventDefault();const w=normalize({it:$('italian').value,es:$('spanish').value,cat:$('cat').value.trim()||'Generale',learned:false});if(!w)return;if(words.some(x=>key(x)===key(w))){$('status').textContent='Parola già presente';return}words.push(w);const ok=save();refreshCategories();renderList();$('addForm').reset();$('status').textContent=ok?'Parola aggiunta!':'Parola aggiunta solo per questa sessione.';};
-init();if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+fillDataCategories('frasiCategory',Array.isArray(window.frasi)?window.frasi:[],'category');fillDataCategories('cognatiCategory',Array.isArray(window.cognati)?window.cognati:[],'category');init();if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
-;const ok=save();refreshCategories();renderList();$('addForm').reset();$('status').textContent=ok?'Parola aggiunta!':'Parola aggiunta solo per questa sessione.';};
-init();if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-
-</body>  
-</html>  
