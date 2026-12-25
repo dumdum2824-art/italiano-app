@@ -386,6 +386,129 @@
       gap: 12px;
     }
 
+    .input-with-btn {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .input-with-btn input[type="text"] {
+      flex: 1;
+    }
+
+    .reverso-status {
+      font-size: 0.85rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .reverso-examples-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: none;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .reverso-examples-box h4 {
+      font-size: 0.85rem;
+      color: var(--it-green-dark);
+      margin-bottom: 8px;
+    }
+
+    .reverso-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--it-green);
+      background: var(--it-white);
+      color: var(--it-green-dark);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .chip-btn:hover {
+      background: var(--it-green-soft);
+    }
+
+    .example-item {
+      padding: 8px 0;
+      border-top: 1px dashed var(--border);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .example-item .ex-it {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .example-item .ex-es {
+      color: var(--it-red-dark);
+      margin-top: 2px;
+    }
+
+    .example-item em {
+      background: #fff3b0;
+      font-style: normal;
+      font-weight: 700;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Modal لأمثلة Reverso */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-header h3 {
+      color: var(--it-green);
+      font-size: 1.1rem;
+      direction: ltr;
+    }
+
     .stats {
       text-align: center;
       color: var(--muted);
@@ -399,7 +522,7 @@
   <div class="container">
     <header>
       <h1>Italiano ↔ Español</h1>
-      <p>Nuovo Espresso Plus 1 | حفظ الكلمات مع النطق الصوتي</p>
+      <p>Nuovo Espresso Plus 1 | حفظ الكلمات مع النطق الصوتي و Reverso</p>
     </header>
 
     <div class="tabs">
@@ -429,6 +552,7 @@
         </div>
         <div class="btn-row">
           <button class="btn secondary" onclick="speakCurrentCard()">🔊 نطق</button>
+          <button class="btn secondary" onclick="openReversoModal(words[cardIndex].it)">📖 أمثلة</button>
           <button class="btn success" onclick="markCardLearned()">حفظتها ✓</button>
           <button class="btn" onclick="nextCard()">البطاقة اللي بعدها ←</button>
         </div>
@@ -451,15 +575,32 @@
     <!-- إضافة كلمة -->
     <section id="add" class="panel">
       <form class="add-form" onsubmit="addWord(event)">
-        <input type="text" id="newIt" placeholder="الكلمة بالإيطالي (مثال: il libro)" required dir="ltr" />
+        <div class="input-with-btn">
+          <input type="text" id="newIt" placeholder="الكلمة بالإيطالي (مثال: il libro)" required dir="ltr" />
+          <button type="button" class="btn secondary" id="reversoFetchBtn" onclick="fetchFromReverso()">🔍 ترجمة من Reverso</button>
+        </div>
+        <div id="reversoStatus" class="reverso-status"></div>
         <input type="text" id="newEs" placeholder="المعنى بالإسباني (مثال: el libro)" required dir="ltr" />
         <input type="text" id="newCat" placeholder="التصنيف (مثال: Lezione 11، أفعال...)" value="كلمات مضافة" />
         <button type="submit" class="btn">حفظ الكلمة</button>
+
+        <div id="reversoExamplesBox" class="reverso-examples-box"></div>
       </form>
       <div style="margin-top:16px; text-align:center;">
         <button class="btn danger" onclick="resetProgress()">إعادة ضبط الكلمات المحفوظة</button>
       </div>
     </section>
+  </div>
+
+  <!-- نافذة أمثلة Reverso لأي كلمة في القائمة أو البطاقات -->
+  <div id="reversoModal" class="modal-overlay" onclick="if(event.target===this) closeReversoModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalWordTitle">Reverso Context</h3>
+        <button class="icon-btn" onclick="closeReversoModal()">✕</button>
+      </div>
+      <div id="modalBody" style="direction:ltr; text-align:left;"></div>
+    </div>
   </div>
 
   <!-- ملفات الكلمات: ضيف أي ملف جديد هنا بنفس السطر -->
@@ -472,6 +613,7 @@
 
   <script>
     const STORAGE_KEY = "it_es_words_v2";
+    const REVERSO_PROXY_URL = "https://reverso-proxy.dumdum-2824.workers.dev";
 
     // تجميع كل ملفات الكلمات (سواء window.wordPacks أو window.extraWords)
     function collectExternalWords() {
@@ -562,6 +704,7 @@
             <div class="right-side">
               <span class="badge">${w.cat}</span>
               <div class="actions">
+                <button class="icon-btn" title="أمثلة Reverso" onclick="openReversoModal('${escapeAttr(w.it)}')">📖</button>
                 <button class="icon-btn" title="نطق" onclick="speakText('${escapeAttr(w.it)}')">🔊</button>
                 <button class="icon-btn" title="تم الحفظ" onclick="toggleLearned(${idx})">${w.learned ? "✓" : "○"}</button>
                 <button class="icon-btn" title="حذف" onclick="deleteWord(${idx})">🗑️</button>
@@ -584,118 +727,4 @@
     function deleteWord(idx) {
       words.splice(idx, 1);
       save();
-      updateCategories();
-      renderList();
-    }
-
-    function addWord(e) {
-      e.preventDefault();
-      const it = document.getElementById("newIt").value.trim();
-      const es = document.getElementById("newEs").value.trim();
-      const cat = document.getElementById("newCat").value.trim() || "كلمات مضافة";
-      if (!it || !es) return;
-      words.unshift({ it, es, cat, learned: false });
-      save();
-      updateCategories();
-      renderList();
-      e.target.reset();
-      alert("تمت إضافة الكلمة بنجاح!");
-    }
-
-    function resetProgress() {
-      if (confirm("متأكد إنك عاوز تمسح علامات الحفظ وترجع الكلمات للبداية؟")) {
-        words.forEach(w => w.learned = false);
-        save();
-        renderList();
-      }
-    }
-
-    // Flashcards
-    function renderCard() {
-      if (words.length === 0) return;
-      cardIndex = cardIndex % words.length;
-      const w = words[cardIndex];
-      const card = document.getElementById("flashcard");
-      card.classList.toggle("flipped", cardFlipped);
-      document.getElementById("cardLang").textContent = cardFlipped ? "ESPAÑOL" : "ITALIANO";
-      document.getElementById("cardText").textContent = cardFlipped ? w.es : w.it;
-      document.getElementById("cardStats").textContent = `بطاقة ${cardIndex + 1} من ${words.length} (${w.cat})`;
-    }
-
-    function flipCard() {
-      cardFlipped = !cardFlipped;
-      renderCard();
-    }
-
-    function nextCard() {
-      cardFlipped = false;
-      cardIndex = (cardIndex + 1) % words.length;
-      renderCard();
-    }
-
-    function markCardLearned() {
-      words[cardIndex].learned = true;
-      save();
-      renderList();
-      nextCard();
-    }
-
-    function speakCurrentCard() {
-      speakText(words[cardIndex].it);
-    }
-
-    // Quiz
-    function nextQuiz() {
-      if (words.length < 4) return;
-      currentQuizWord = words[Math.floor(Math.random() * words.length)];
-      document.getElementById("quizWord").textContent = currentQuizWord.it;
-      document.getElementById("quizFeedback").textContent = "";
-
-      const options = [currentQuizWord];
-      while (options.length < 4) {
-        const rand = words[Math.floor(Math.random() * words.length)];
-        if (!options.includes(rand)) options.push(rand);
-      }
-      options.sort(() => Math.random() - 0.5);
-
-      const optsEl = document.getElementById("quizOptions");
-      optsEl.innerHTML = options.map(o => `
-        <button class="opt-btn" onclick="checkQuiz(this, '${escapeAttr(o.es)}')">${o.es}</button>
-      `).join("");
-    }
-
-    function checkQuiz(btn, chosen) {
-      const buttons = document.querySelectorAll(".opt-btn");
-      buttons.forEach(b => b.disabled = true);
-      const fb = document.getElementById("quizFeedback");
-      if (chosen === currentQuizWord.es) {
-        btn.classList.add("correct");
-        fb.textContent = "صح! عاش 👏";
-        fb.style.color = "#008C45";
-      } else {
-        btn.classList.add("wrong");
-        fb.textContent = `الإجابة الصح: ${currentQuizWord.es}`;
-        fb.style.color = "#CD212A";
-      }
-    }
-
-    // Text-to-Speech (Italian)
-    function speakText(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "it-IT";
-      utter.rate = 0.9;
-      window.speechSynthesis.speak(utter);
-    }
-
-    mergeExternalWords();
-    updateCategories();
-    renderList();
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js");
-    }
-  </script>
-</body>
-</html>
+   
