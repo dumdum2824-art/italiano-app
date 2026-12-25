@@ -4,19 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="theme-color" content="#008C45" />
   <title>Italiano ↔ Español | حفظ الكلمات</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      /* ألوان علم إيطاليا (Tricolore) */
+      --it-green: #008C45;
+      --it-green-dark: #006b34;
+      --it-green-soft: #e6f4ec;
+      --it-white: #ffffff;
+      --it-red: #CD212A;
+      --it-red-dark: #a61920;
+      --it-red-soft: #fdeaea;
+
+      /* متغيرات الواجهة العامة */
+      --bg: #f6f8f7;
       --card: #ffffff;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #0f766e;
-      --danger: #dc2626;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --primary: var(--it-green);
+      --primary-hover: var(--it-green-dark);
+      --accent: var(--it-red);
+      --danger: var(--it-red);
+      --text: #1c2420;
+      --muted: #5c6b63;
+      --border: #dce3de;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -24,8 +34,18 @@
     body {
       background: var(--bg);
       color: var(--text);
-      padding: 20px;
+      padding: 0 16px 32px;
       min-height: 100vh;
+    }
+
+    /* شريط علوي بألوان علم إيطاليا */
+    body::before {
+      content: "";
+      display: block;
+      height: 8px;
+      margin: 0 -16px 20px;
+      background: linear-gradient(90deg, var(--it-green) 0%, var(--it-green) 33.3%, var(--it-white) 33.3%, var(--it-white) 66.6%, var(--it-red) 66.6%, var(--it-red) 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
     .container {
@@ -36,12 +56,33 @@
     header {
       text-align: center;
       margin-bottom: 24px;
+      background: var(--card);
+      padding: 20px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--it-green) 0%, var(--it-green) 33.3%, #eef2f0 33.3%, #eef2f0 66.6%, var(--it-red) 66.6%, var(--it-red) 100%);
     }
 
     header h1 {
-      font-size: 1.8rem;
-      color: var(--primary);
+      font-size: 1.9rem;
       margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--it-green), #2c3e35, var(--it-red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
     }
 
     header p {
@@ -68,10 +109,17 @@
       transition: 0.2s;
     }
 
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .tab-btn:hover {
+      border-color: var(--it-green);
+      color: var(--it-green);
+      background: var(--it-green-soft);
+    }
+
+    .tab-btn.active {
+      background: var(--it-green);
+      color: var(--it-white);
+      border-color: var(--it-green);
+      box-shadow: 0 3px 10px rgba(0, 140, 69, 0.25);
     }
 
     .panel {
@@ -79,7 +127,8 @@
       background: var(--card);
       border-radius: 16px;
       padding: 22px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
     }
 
     .panel.active { display: block; }
@@ -96,9 +145,16 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 0.95rem;
-      background: #fff;
+      background: var(--it-white);
       flex: 1;
       min-width: 150px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--it-green);
+      box-shadow: 0 0 0 3px rgba(0, 140, 69, 0.12);
     }
 
     .word-list {
@@ -112,14 +168,22 @@
       justify-content: space-between;
       padding: 12px 16px;
       border: 1px solid var(--border);
+      border-right: 4px solid var(--it-green);
       border-radius: 12px;
-      background: #fafcff;
+      background: var(--it-white);
       gap: 12px;
+      transition: 0.15s;
+    }
+
+    .word-row:hover {
+      border-color: #b7d4c4;
+      background: #fafdfb;
     }
 
     .word-row.learned {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
+      background: var(--it-green-soft);
+      border-color: #9ad1b2;
+      border-right-color: var(--it-green-dark);
     }
 
     .pair {
@@ -135,23 +199,24 @@
     .it-word {
       font-weight: 700;
       font-size: 1.05rem;
-      color: var(--primary);
+      color: var(--it-green);
     }
 
     .es-word {
       font-weight: 600;
-      color: var(--accent);
+      color: var(--it-red);
     }
 
-    .sep { color: var(--muted); }
+    .sep { color: var(--muted); font-weight: bold; }
 
     .badge {
       font-size: 0.75rem;
-      background: #e2e8f0;
-      color: #334155;
-      padding: 3px 8px;
+      background: var(--it-red-soft);
+      color: var(--it-red-dark);
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      font-weight: 600;
     }
 
     .actions {
@@ -161,14 +226,18 @@
 
     .icon-btn {
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--it-white);
       border-radius: 8px;
       padding: 6px 10px;
       cursor: pointer;
       font-size: 0.9rem;
+      transition: 0.15s;
     }
 
-    .icon-btn:hover { background: #f1f5f9; }
+    .icon-btn:hover {
+      background: var(--it-green-soft);
+      border-color: var(--it-green);
+    }
 
     /* Flashcards */
     .flashcard-wrap {
@@ -176,8 +245,9 @@
     }
 
     .flashcard {
-      background: linear-gradient(135deg, #eff6ff, #f8fafc);
-      border: 2px solid #bfdbfe;
+      background: var(--it-white);
+      border: 2px solid var(--it-green);
+      border-top: 8px solid var(--it-green);
       border-radius: 18px;
       padding: 50px 24px;
       margin: 18px auto;
@@ -185,31 +255,36 @@
       cursor: pointer;
       user-select: none;
       direction: ltr;
-      transition: transform 0.15s;
+      box-shadow: 0 8px 22px rgba(0, 140, 69, 0.1);
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
     }
 
     .flashcard:active { transform: scale(0.98); }
 
     .flashcard .lang-label {
       font-size: 0.85rem;
-      color: var(--muted);
+      color: var(--it-green);
       margin-bottom: 10px;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
     }
 
     .flashcard .main-word {
       font-size: 2rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--text);
     }
 
     .flashcard.flipped {
-      background: linear-gradient(135deg, #ecfdf5, #f8fafc);
-      border-color: #6ee7b7;
+      border-color: var(--it-red);
+      border-top-color: var(--it-red);
+      background: #fffafa;
+      box-shadow: 0 8px 22px rgba(205, 33, 42, 0.1);
     }
 
-    .flashcard.flipped .main-word { color: var(--accent); }
+    .flashcard.flipped .lang-label { color: var(--it-red); }
+    .flashcard.flipped .main-word { color: var(--it-red-dark); }
 
     .btn-row {
       display: flex;
@@ -226,14 +301,21 @@
       cursor: pointer;
       font-weight: 600;
       font-size: 0.95rem;
-      color: #fff;
-      background: var(--primary);
+      color: var(--it-white);
+      background: var(--it-green);
+      transition: 0.2s;
     }
 
-    .btn:hover { background: var(--primary-hover); }
-    .btn.secondary { background: #475569; }
-    .btn.success { background: #16a34a; }
-    .btn.danger { background: var(--danger); }
+    .btn:hover { background: var(--it-green-dark); }
+    .btn.secondary {
+      background: var(--it-white);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn.secondary:hover { background: #f1f5f3; }
+    .btn.success { background: var(--it-green-dark); }
+    .btn.danger { background: var(--it-red); }
+    .btn.danger:hover { background: var(--it-red-dark); }
 
     /* Quiz */
     .quiz-box {
@@ -245,7 +327,7 @@
     .quiz-word {
       font-size: 2rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--it-green);
       margin: 16px 0;
       direction: ltr;
     }
@@ -259,17 +341,29 @@
     .opt-btn {
       padding: 12px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--it-white);
       border-radius: 10px;
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
       direction: ltr;
+      transition: 0.15s;
     }
 
-    .opt-btn:hover { background: #f1f5f9; }
-    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
-    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .opt-btn:hover {
+      background: var(--it-green-soft);
+      border-color: var(--it-green);
+    }
+    .opt-btn.correct {
+      background: var(--it-green-soft);
+      border-color: var(--it-green);
+      color: var(--it-green-dark);
+    }
+    .opt-btn.wrong {
+      background: var(--it-red-soft);
+      border-color: var(--it-red);
+      color: var(--it-red-dark);
+    }
 
     .add-form {
       display: grid;
@@ -281,6 +375,7 @@
       color: var(--muted);
       font-size: 0.9rem;
       margin-top: 12px;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -556,11 +651,11 @@
       if (chosen === currentQuizWord.es) {
         btn.classList.add("correct");
         fb.textContent = "صح! عاش 👏";
-        fb.style.color = "#16a34a";
+        fb.style.color = "#008C45";
       } else {
         btn.classList.add("wrong");
         fb.textContent = `الإجابة الصح: ${currentQuizWord.es}`;
-        fb.style.color = "#dc2626";
+        fb.style.color = "#CD212A";
       }
     }
 
