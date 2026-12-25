@@ -1,5 +1,6 @@
 
-const CACHE_NAME = 'it-es-v9';
+const CACHE_NAME = 'it-es-v10';
+
 const FILES = [
   './',
   './index.html',
