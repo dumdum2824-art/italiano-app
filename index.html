@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -7,44 +8,583 @@
 <link rel="manifest" href="manifest.json">
 <title>Italiano · Español</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:#17251e;font-family:system-ui,sans-serif}header{background:white;border-bottom:1px solid #dce5df;padding:22px 16px 18px;text-align:center}header:before{content:'';display:block;height:5px;background:linear-gradient(90deg,#009246 33.33%,#fff 33.33%,#fff 66.66%,#ce2b37 66.66%);position:absolute;top:0;left:0;right:0}h1{font-size:26px;margin:0;color:#006b37}h1 span{color:#bd2935}main{max-width:720px;margin:auto;padding:16px}nav{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px;background:#e5eee8;color:#145b36}nav button{flex:1;font-size:14px;white-space:nowrap}button.active,.primary{background:#00834a;color:white}input,select{width:100%;border:1px solid #d5e0d9;background:white;border-radius:12px;padding:12px;color:#17251e;margin-bottom:10px;min-width:0}.word{display:flex;align-items:center;gap:12px;background:white;border:1px solid #e0e7e2;border-left:4px solid #009246;border-radius:14px;padding:16px;margin-bottom:10px}.terms{flex:1;min-width:0;overflow-wrap:anywhere}.it{font-size:20px;font-weight:700;line-height:1.4;color:#173b29}.es{font-size:16px;color:#a52c36;line-height:1.5;margin-top:6px}.sound{flex-shrink:0;width:44px;height:44px;padding:10px;border-radius:50%;display:grid;place-items:center}.sound svg{width:22px;height:22px}.panel{background:white;border:1px solid #dce5df;border-radius:16px;padding:24px;text-align:center}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px}.muted{color:#64746a;font-size:13px;margin:8px 0 14px}.choice{display:block;width:100%;margin-top:10px}.feedback{margin:12px 0;font-weight:600} [hidden]{display:none!important}form{text-align:left}label{display:block;margin-bottom:5px;font-weight:600}
-
-:root{color-scheme:dark}body{background:#101214;color:#f1f3f5}header{background:#191c20;border-color:#30353a}h1{color:#53d991}h1 span{color:#ff858b}button{background:#292e33;color:#a1edbf}button.active,.primary{background:#167a49;color:white}input,select{background:#202429;border-color:#3b4148;color:#f1f3f5}.word,.panel{background:#191c20;border-color:#343a40}.word{border-left-color:#36c77b}.it{color:#78e5a7}.es{color:#ff9299}.muted{color:#aeb7bf}.sound{background:#233d30;color:#78e5a7}.panel .sound{margin:12px auto}.choice{background:#25292e;color:#f1f3f5;border:1px solid #41474d;text-align:left;transition:background .2s,border-color .2s,transform .15s}.choice:not(:disabled):active{transform:scale(.98)}.choice.correct{background:#173d29;border-color:#49d781;color:#a0f5ba}.choice.wrong{background:#48242a;border-color:#ff737d;color:#ffb1b7}.choice:disabled{cursor:default;opacity:1}.feedback.correct{color:#78e5a7}.feedback.wrong{color:#ff9299}button:disabled{opacity:.55}button:focus-visible{outline:2px solid #78e5a7;outline-offset:2px}.feedback{min-height:24px}
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;background:#101214;color:#f1f3f5;font-family:system-ui,sans-serif}
+header{background:#191c20;border-bottom:1px solid #30353a;padding:22px 16px 18px;text-align:center}
+header:before{content:'';display:block;height:5px;background:linear-gradient(90deg,#009246 33.33%,#fff 33.33%,#fff 66.66%,#ce2b37 66.66%);position:absolute;top:0;left:0;right:0}
+h1{font-size:26px;margin:0;color:#53d991}
+h1 span{color:#ff858b}
+main{max-width:720px;margin:auto;padding:16px}
+nav{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:12px;background:#292e33;color:#a1edbf}
+nav button{flex:1;font-size:14px;white-space:nowrap}
+button.active,.primary{background:#167a49;color:white}
+input,select{width:100%;border:1px solid #3b4148;background:#202429;border-radius:12px;padding:12px;color:#f1f3f5;margin-bottom:10px;min-width:0}
+.word{display:flex;align-items:center;gap:12px;background:#191c20;border:1px solid #343a40;border-left:4px solid #36c77b;border-radius:14px;padding:16px;margin-bottom:10px}
+.terms{flex:1;min-width:0;overflow-wrap:anywhere}
+.it{font-size:20px;font-weight:700;line-height:1.4;color:#78e5a7}
+.es{font-size:16px;color:#ff9299;line-height:1.5;margin-top:6px}
+.sound{flex-shrink:0;width:44px;height:44px;padding:10px;border-radius:50%;display:grid;place-items:center;background:#233d30;color:#78e5a7}
+.sound svg{width:22px;height:22px}
+.panel{background:#191c20;border:1px solid #343a40;border-radius:16px;padding:24px;text-align:center}
+.panel .sound{margin:12px auto}
+.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px}
+.muted{color:#aeb7bf;font-size:13px;margin:8px 0 14px}
+.choice{display:block;width:100%;margin-top:10px;background:#25292e;color:#f1f3f5;border:1px solid #41474d;text-align:left;transition:background .2s,border-color .2s,transform .15s}
+.choice:not(:disabled):active{transform:scale(.98)}
+.choice.correct{background:#173d29;border-color:#49d781;color:#a0f5ba}
+.choice.wrong{background:#48242a;border-color:#ff737d;color:#ffb1b7}
+.choice:disabled{cursor:default;opacity:1}
+.feedback{margin:12px 0;font-weight:600;min-height:24px}
+.feedback.correct{color:#78e5a7}
+.feedback.wrong{color:#ff9299}
+button:disabled{opacity:.55}
+button:focus-visible{outline:2px solid #78e5a7;outline-offset:2px}
+[hidden]{display:none!important}
+form{text-align:left}
+label{display:block;margin-bottom:5px;font-weight:600}
+.voicebox{margin:12px auto 0;max-width:400px;padding:9px 12px;border:1px solid #343a40;border-radius:10px;background:#202429;font-size:12px;color:#aeb7bf}
+.voicebox strong{color:#78e5a7}
+#voiceStatus{display:block;margin-top:4px;overflow-wrap:anywhere}
+#voiceRetry{margin-top:6px;padding:7px 12px;font-size:12px}
 </style>
 </head>
 <body>
-<header><h1>Italiano <span>· Español</span></h1></header>
+
+<header>
+<h1>Italiano <span>· Español</span></h1>
+<div class="voicebox">
+<strong>🔊 Sara · Kokoro AI</strong>
+<span id="voiceStatus" role="status">Pronto per il primo caricamento</span>
+<button id="voiceRetry" hidden>Riprova audio</button>
+</div>
+</header>
+
 <main>
-<nav><button data-tab="list" class="active">Parole</button><button data-tab="cards">Flashcards</button><button data-tab="quiz">Quiz</button><button data-tab="add">+ Aggiungi</button></nav>
-<section id="list"><input id="search" placeholder="Cerca una parola…" aria-label="Cerca"><select id="category" aria-label="Categoria"></select><div id="count" class="muted"></div><div id="words"></div></section>
-<section id="cards" hidden><div class="panel" id="card"></div></section>
-<section id="quiz" hidden><div class="panel" id="question"></div></section>
-<section id="add" hidden><div class="panel"><form id="addForm"><label for="italian">Italiano</label><input id="italian" required><label for="spanish">Español</label><input id="spanish" required><label for="cat">Categoria</label><input id="cat" placeholder="Generale"><button class="primary" type="submit">Aggiungi parola</button><div id="status" role="status" class="muted"></div></form></div></section>
+<nav>
+<button data-tab="list" class="active">Parole</button>
+<button data-tab="cards">Flashcards</button>
+<button data-tab="quiz">Quiz</button>
+<button data-tab="add">+ Aggiungi</button>
+</nav>
+
+<section id="list">
+<input id="search" placeholder="Cerca una parola…" aria-label="Cerca">
+<select id="category" aria-label="Categoria"></select>
+<div id="count" class="muted"></div>
+<div id="words"></div>
+</section>
+
+<section id="cards" hidden>
+<div class="panel" id="card"></div>
+</section>
+
+<section id="quiz" hidden>
+<div class="panel" id="question"></div>
+</section>
+
+<section id="add" hidden>
+<div class="panel">
+<form id="addForm">
+<label for="italian">Italiano</label>
+<input id="italian" required>
+<label for="spanish">Español</label>
+<input id="spanish" required>
+<label for="cat">Categoria</label>
+<input id="cat" placeholder="Generale">
+<button class="primary" type="submit">Aggiungi parola</button>
+<div id="status" role="status" class="muted"></div>
+</form>
+</div>
+</section>
 </main>
-<script>window.wordPacks=window.wordPacks||[];</script>
+
+<script>
+window.wordPacks=window.wordPacks||[];
+</script>
 <script src="words_base.js"></script>
 <script src="words_extra.js"></script>
+
 <script>
 'use strict';
-const $=id=>document.getElementById(id), KEY='it_es_words_v2';
-let words=[], cardIndex=0, revealed=false, quizWord=null;
-function normalize(w){if(!w||typeof w.it!=='string'||typeof w.es!=='string'||!w.it.trim()||!w.es.trim())return null;return {...w,it:w.it.trim(),es:w.es.trim(),cat:String(w.cat||'Generale')};}
-function key(w){return w.it.toLowerCase()+'|'+w.cat.toLowerCase();}
-function collect(p,out){if(Array.isArray(p))p.forEach(x=>collect(x,out));else if(p&&typeof p==='object'){const w=normalize(p);if(w)out.push(w);else if(Array.isArray(p.words))collect(p.words,out);}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(words));return true}catch(e){return false}}
-function init(){let saved=[];try{collect(JSON.parse(localStorage.getItem(KEY)||'[]'),saved)}catch(e){}let incoming=[];collect(window.wordPacks,incoming);collect(window.extraWords,incoming);const map=new Map();incoming.forEach(w=>map.set(key(w),w));saved.forEach(w=>map.set(key(w),{...map.get(key(w)),...w}));words=[...map.values()];refreshCategories();renderList();}
-function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
-function speak(t){if(!('speechSynthesis' in window)){alert('Audio non disponibile');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('it'));if(v)u.voice=v;speechSynthesis.speak(u);}
-function sound(w){const b=node('button','sound');b.type='button';b.setAttribute('aria-label','Ascolta '+w.it);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>';b.onclick=()=>speak(w.it);return b;}
-function refreshCategories(){const s=$('category'),old=s.value;s.replaceChildren(new Option('Tutte le categorie',''));[...new Set(words.map(w=>w.cat))].sort((a,b)=>a.localeCompare(b,"it",{numeric:true,sensitivity:"base"})).forEach(c=>s.add(new Option(c,c)));if([...s.options].some(o=>o.value===old))s.value=old;}
-function renderList(){const q=$('search').value.trim().toLowerCase(),c=$('category').value;const list=words.filter(w=>(!c||w.cat===c)&&(!q||w.it.toLowerCase().includes(q)||w.es.toLowerCase().includes(q)));$('count').textContent=list.length+' parole';const frag=document.createDocumentFragment();list.forEach(w=>{const r=node('article','word'),t=node('div','terms');t.append(node('div','it',w.it),node('div','es',w.es));r.append(t,sound(w));frag.append(r)});$('words').replaceChildren(frag);if(!list.length)$('words').append(node('p','muted','Nessuna parola trovata.'));}
-function btn(t,fn,cls=''){const b=node('button',cls,t);b.onclick=fn;return b;}
-function renderCard(){const p=$('card');p.replaceChildren();if(!words.length){p.textContent='Nessuna parola';return}cardIndex=(cardIndex+words.length)%words.length;const w=words[cardIndex];p.append(node('div','muted',`${cardIndex+1} / ${words.length}`),node('div','it',w.it),sound(w),node('div','es',revealed?w.es:'—'));const a=node('div','actions');a.append(btn('←',()=>{cardIndex--;revealed=false;renderCard()}),btn(revealed?'Nascondi':'Mostra',()=>{revealed=!revealed;renderCard()},'primary'),btn('→',()=>{cardIndex++;revealed=false;renderCard()}));p.append(a);}
-function renderQuiz(){const p=$('question');p.replaceChildren();if(!words.length){p.textContent='Nessuna parola';return}const pool=words.filter(w=>!$('category').value||w.cat===$('category').value);if(!pool.length){p.textContent='Nessuna parola';return}const previous=quizWord;const candidates=pool.filter(w=>w!==previous);quizWord=(candidates.length?candidates:pool)[Math.floor(Math.random()*(candidates.length||pool.length))];const current=quizWord;p.append(node('div','muted','Scegli la traduzione'),node('div','it',current.it),sound(current));const valid=new Set(words.filter(w=>w.it.toLowerCase()===current.it.toLowerCase()).map(w=>w.es));const opts=[current.es,...[...new Set(words.map(w=>w.es).filter(s=>!valid.has(s)))].sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);const feedback=node('div','feedback');feedback.setAttribute('role','status');const next=btn('Avanti →',renderQuiz,'primary');next.disabled=true;const buttons=[];opts.forEach(o=>{const b=btn(o,()=>{const ok=o===current.es;buttons.forEach(({button,value})=>{button.disabled=true;if(value===current.es){button.classList.add('correct');button.textContent='✓  '+value}else if(value===o){button.classList.add('wrong');button.textContent='✗  '+value}});feedback.classList.add(ok?'correct':'wrong');feedback.textContent=ok?'Ottimo! Risposta corretta':'Risposta corretta: '+current.es;next.disabled=false;},'choice');buttons.push({button:b,value:o});p.append(b)});p.append(feedback,next);}
 
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.tab);if(b.dataset.tab==='cards')renderCard();if(b.dataset.tab==='quiz')renderQuiz();});
-$('search').oninput=renderList;$('category').onchange=renderList;
-$('addForm').onsubmit=e=>{e.preventDefault();const w=normalize({it:$('italian').value,es:$('spanish').value,cat:$('cat').value.trim()||'Generale',learned:false});if(!w)return;if(words.some(x=>key(x)===key(w))){$('status').textContent='Parola già presente';return}words.push(w);const ok=save();refreshCategories();renderList();$('addForm').reset();$('status').textContent=ok?'Parola aggiunta!':'Parola aggiunta solo per questa sessione.';};
+const $=id=>document.getElementById(id);
+const KEY='it_es_words_v2';
+
+let words=[],cardIndex=0,revealed=false,quizWord=null;
+
+/* KOKORO AUDIO - SARA */
+
+let kokoroPromise=null;
+let audioBusy=false;
+let audioContext=null;
+let audioSource=null;
+let lastText='';
+
+function voiceStatus(text){
+  $('voiceStatus').textContent=text;
+}
+
+function loadKokoro(){
+  if(!kokoroPromise){
+    kokoroPromise=(async()=>{
+      voiceStatus('Caricamento di Kokoro…');
+
+      const {KokoroTTS}=await import(
+        'https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm'
+      );
+
+      const tts=await KokoroTTS.from_pretrained(
+        'onnx-community/Kokoro-82M-v1.0-ONNX',
+        {
+          dtype:'q4',
+          device:'wasm',
+          progress_callback:p=>{
+            if(p.status==='progress' &&
+               Number.isFinite(p.progress)){
+              voiceStatus(
+                'Download modello: '+Math.round(p.progress)+'%'
+              );
+            }
+          }
+        }
+      );
+
+      voiceStatus('Sara · Pronta');
+      return tts;
+    })().catch(error=>{
+      kokoroPromise=null;
+      throw error;
+    });
+  }
+
+  return kokoroPromise;
+}
+
+async function speak(t){
+  if(audioBusy)return;
+
+  lastText=t;
+  audioBusy=true;
+  $('voiceRetry').hidden=true;
+
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+
+    if(!AudioCtx){
+      throw new Error('Web Audio non disponibile');
+    }
+
+    if(!audioContext){
+      audioContext=new AudioCtx();
+    }
+
+    await audioContext.resume();
+
+    if(audioSource){
+      const previousSource=audioSource;
+      audioSource=null;
+      try{previousSource.stop()}catch(e){}
+    }
+
+    const tts=await loadKokoro();
+
+    voiceStatus('Generazione audio…');
+
+    const result=await tts.generate(t,{
+      voice:'if_sara',
+      speed:0.9
+    });
+
+    const buffer=audioContext.createBuffer(
+      1,
+      result.audio.length,
+      result.sampling_rate
+    );
+
+    buffer.copyToChannel(result.audio,0);
+
+    const source=audioContext.createBufferSource();
+    source.buffer=buffer;
+    source.connect(audioContext.destination);
+
+    audioSource=source;
+
+    if(audioContext.state==='suspended'){
+      await audioContext.resume();
+    }
+
+    if(audioContext.state!=='running'){
+      throw new Error('Audio sospeso');
+    }
+
+    source.onended=()=>{
+      if(audioSource===source){
+        audioSource=null;
+        voiceStatus('Sara · Pronta');
+      }
+    };
+
+    source.start();
+    voiceStatus('Riproduzione…');
+
+  }catch(error){
+    console.error('Kokoro:',error);
+    voiceStatus('Audio non disponibile. Riprova.');
+    $('voiceRetry').hidden=false;
+  }finally{
+    audioBusy=false;
+  }
+}
+
+$('voiceRetry').onclick=()=>{
+  if(lastText)speak(lastText);
+};
+
+/* WORDS */
+
+function normalize(w){
+  if(!w||typeof w.it!=='string'||
+     typeof w.es!=='string'||
+     !w.it.trim()||!w.es.trim())return null;
+
+  return {
+    ...w,
+    it:w.it.trim(),
+    es:w.es.trim(),
+    cat:String(w.cat||'Generale')
+  };
+}
+
+function key(w){
+  return w.it.toLowerCase()+'|'+w.cat.toLowerCase();
+}
+
+function collect(p,out){
+  if(Array.isArray(p)){
+    p.forEach(x=>collect(x,out));
+  }else if(p&&typeof p==='object'){
+    const w=normalize(p);
+    if(w)out.push(w);
+    else if(Array.isArray(p.words))collect(p.words,out);
+  }
+}
+
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(words));
+    return true;
+  }catch(e){
+    return false;
+  }
+}
+
+function init(){
+  let saved=[];
+
+  try{
+    collect(JSON.parse(localStorage.getItem(KEY)||'[]'),saved);
+  }catch(e){}
+
+  let incoming=[];
+
+  collect(window.wordPacks,incoming);
+  collect(window.extraWords,incoming);
+
+  const map=new Map();
+
+  incoming.forEach(w=>map.set(key(w),w));
+
+  saved.forEach(w=>{
+    map.set(key(w),{...map.get(key(w)),...w});
+  });
+
+  words=[...map.values()];
+
+  refreshCategories();
+  renderList();
+}
+
+function node(tag,cls,txt){
+  const e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(txt!==undefined)e.textContent=txt;
+  return e;
+}
+
+function sound(w){
+  const b=node('button','sound');
+  b.type='button';
+  b.setAttribute('aria-label','Ascolta '+w.it);
+
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>';
+
+  b.onclick=()=>speak(w.it);
+
+  return b;
+}
+
+function refreshCategories(){
+  const s=$('category'),old=s.value;
+
+  s.replaceChildren(
+    new Option('Tutte le categorie','')
+  );
+
+  [...new Set(words.map(w=>w.cat))]
+  .sort((a,b)=>a.localeCompare(b,'it',{
+    numeric:true,
+    sensitivity:'base'
+  }))
+  .forEach(c=>s.add(new Option(c,c)));
+
+  if([...s.options].some(o=>o.value===old)){
+    s.value=old;
+  }
+}
+
+function renderList(){
+  const q=$('search').value.trim().toLowerCase();
+  const c=$('category').value;
+
+  const list=words.filter(w=>
+    (!c||w.cat===c)&&
+    (!q||w.it.toLowerCase().includes(q)||
+    w.es.toLowerCase().includes(q))
+  );
+
+  $('count').textContent=list.length+' parole';
+
+  const frag=document.createDocumentFragment();
+
+  list.forEach(w=>{
+    const r=node('article','word');
+    const t=node('div','terms');
+
+    t.append(
+      node('div','it',w.it),
+      node('div','es',w.es)
+    );
+
+    r.append(t,sound(w));
+    frag.append(r);
+  });
+
+  $('words').replaceChildren(frag);
+
+  if(!list.length){
+    $('words').append(
+      node('p','muted','Nessuna parola trovata.')
+    );
+  }
+}
+
+function btn(t,fn,cls=''){
+  const b=node('button',cls,t);
+  b.onclick=fn;
+  return b;
+}
+
+/* FLASHCARDS */
+
+function renderCard(){
+  const p=$('card');
+  p.replaceChildren();
+
+  if(!words.length){
+    p.textContent='Nessuna parola';
+    return;
+  }
+
+  cardIndex=(cardIndex+words.length)%words.length;
+
+  const w=words[cardIndex];
+
+  p.append(
+    node('div','muted',`${cardIndex+1} / ${words.length}`),
+    node('div','it',w.it),
+    sound(w),
+    node('div','es',revealed?w.es:'—')
+  );
+
+  const a=node('div','actions');
+
+  a.append(
+    btn('←',()=>{
+      cardIndex--;
+      revealed=false;
+      renderCard();
+    }),
+    btn(revealed?'Nascondi':'Mostra',()=>{
+      revealed=!revealed;
+      renderCard();
+    },'primary'),
+    btn('→',()=>{
+      cardIndex++;
+      revealed=false;
+      renderCard();
+    })
+  );
+
+  p.append(a);
+}
+
+/* QUIZ */
+
+function renderQuiz(){
+  const p=$('question');
+  p.replaceChildren();
+
+  if(!words.length){
+    p.textContent='Nessuna parola';
+    return;
+  }
+
+  const pool=words.filter(w=>
+    !$('category').value||
+    w.cat===$('category').value
+  );
+
+  if(!pool.length){
+    p.textContent='Nessuna parola';
+    return;
+  }
+
+  const previous=quizWord;
+  const candidates=pool.filter(w=>w!==previous);
+
+  quizWord=(candidates.length?candidates:pool)[
+    Math.floor(Math.random()*(candidates.length||pool.length))
+  ];
+
+  const current=quizWord;
+
+  p.append(
+    node('div','muted','Scegli la traduzione'),
+    node('div','it',current.it),
+    sound(current)
+  );
+
+  const valid=new Set(
+    words.filter(w=>
+      w.it.toLowerCase()===current.it.toLowerCase()
+    ).map(w=>w.es)
+  );
+
+  const opts=[
+    current.es,
+    ...[...new Set(
+      words.map(w=>w.es).filter(s=>!valid.has(s))
+    )].sort(()=>Math.random()-.5).slice(0,3)
+  ].sort(()=>Math.random()-.5);
+
+  const feedback=node('div','feedback');
+
+  feedback.setAttribute('role','status');
+
+  const next=btn('Avanti →',renderQuiz,'primary');
+  next.disabled=true;
+
+  const buttons=[];
+
+  opts.forEach(o=>{
+    const b=btn(o,()=>{
+      const ok=o===current.es;
+
+      buttons.forEach(({button,value})=>{
+        button.disabled=true;
+
+        if(value===current.es){
+          button.classList.add('correct');
+          button.textContent='✓  '+value;
+        }else if(value===o){
+          button.classList.add('wrong');
+          button.textContent='✗  '+value;
+        }
+      });
+
+      feedback.classList.add(ok?'correct':'wrong');
+
+      feedback.textContent=ok?
+        'Ottimo! Risposta corretta':
+        'Risposta corretta: '+current.es;
+
+      next.disabled=false;
+    },'choice');
+
+    buttons.push({button:b,value:o});
+    p.append(b);
+  });
+
+  p.append(feedback,next);
+}
+
+/* NAVIGATION */
+
+document.querySelectorAll('nav button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(x=>{
+      x.classList.toggle('active',x===b);
+    });
+
+    document.querySelectorAll('main section').forEach(s=>{
+      s.hidden=s.id!==b.dataset.tab;
+    });
+
+    if(b.dataset.tab==='cards')renderCard();
+    if(b.dataset.tab==='quiz')renderQuiz();
+  };
+});
+
+$('search').oninput=renderList;
+$('category').onchange=renderList;
+
+/* ADD WORD */
+
+$('addForm').onsubmit=e=>{
+  e.preventDefault();
+
+  const w=normalize({
+    it:$('italian').value,
+    es:$('spanish').value,
+    cat:$('cat').value.trim()||'Generale',
+    learned:false
+  });
+
+  if(!w)return;
+
+  if(words.some(x=>key(x)===key(w))){
+    $('status').textContent='Parola già presente';
+    return;
+  }
+
+  words.push(w);
+
+  const ok=save();
+
+  refreshCategories();
+  renderList();
+
+  $('addForm').reset();
+
+  $('status').textContent=ok?
+    'Parola aggiunta!':
+    'Parola aggiunta solo per questa sessione.';
+};
+
+init();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
+atus').textContent=ok?'Parola aggiunta!':'Parola aggiunta solo per questa sessione.';};
 init();if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
