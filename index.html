@@ -8,7 +8,6 @@
   <title>Italiano ↔ Español | حفظ الكلمات</title>
   <style>
     :root {
-      /* ألوان علم إيطاليا (Tricolore) */
       --it-green: #008C45;
       --it-green-dark: #006b34;
       --it-green-soft: #e6f4ec;
@@ -17,7 +16,6 @@
       --it-red-dark: #a61920;
       --it-red-soft: #fdeaea;
 
-      /* متغيرات الواجهة العامة */
       --bg: #f6f8f7;
       --card: #ffffff;
       --primary: var(--it-green);
@@ -38,7 +36,6 @@
       min-height: 100vh;
     }
 
-    /* شريط علوي بألوان علم إيطاليا */
     body::before {
       content: "";
       display: block;
@@ -48,10 +45,7 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
-    .container {
-      max-width: 850px;
-      margin: 0 auto;
-    }
+    .container { max-width: 850px; margin: 0 auto; }
 
     header {
       text-align: center;
@@ -68,9 +62,7 @@
     header::after {
       content: "";
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       height: 4px;
       background: linear-gradient(90deg, var(--it-green) 0%, var(--it-green) 33.3%, #eef2f0 33.3%, #eef2f0 66.6%, var(--it-red) 66.6%, var(--it-red) 100%);
     }
@@ -85,10 +77,7 @@
       display: inline-block;
     }
 
-    header p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    header p { color: var(--muted); font-size: 0.92rem; }
 
     .tabs {
       display: flex;
@@ -158,10 +147,7 @@
       box-shadow: 0 0 0 3px rgba(0, 140, 69, 0.12);
     }
 
-    .word-list {
-      display: grid;
-      gap: 10px;
-    }
+    .word-list { display: grid; gap: 10px; }
 
     .word-row {
       display: flex;
@@ -176,10 +162,7 @@
       transition: 0.15s;
     }
 
-    .word-row:hover {
-      border-color: #b7d4c4;
-      background: #fafdfb;
-    }
+    .word-row:hover { border-color: #b7d4c4; background: #fafdfb; }
 
     .word-row.learned {
       background: var(--it-green-soft);
@@ -198,29 +181,10 @@
       min-width: 0;
     }
 
-    .it-word {
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: var(--it-green);
-      line-height: 1.35;
-      word-break: break-word;
-    }
+    .it-word { font-weight: 700; font-size: 1.02rem; color: var(--it-green); line-height: 1.35; word-break: break-word; }
+    .es-word { font-weight: 600; font-size: 0.92rem; color: var(--it-red); line-height: 1.35; word-break: break-word; }
 
-    .es-word {
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--it-red);
-      line-height: 1.35;
-      word-break: break-word;
-    }
-
-    .right-side {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .right-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
 
     .badge {
       font-size: 0.7rem;
@@ -232,10 +196,7 @@
       font-weight: 600;
     }
 
-    .actions {
-      display: flex;
-      gap: 5px;
-    }
+    .actions { display: flex; gap: 5px; }
 
     .icon-btn {
       border: 1px solid var(--border);
@@ -247,15 +208,9 @@
       transition: 0.15s;
     }
 
-    .icon-btn:hover {
-      background: var(--it-green-soft);
-      border-color: var(--it-green);
-    }
+    .icon-btn:hover { background: var(--it-green-soft); border-color: var(--it-green); }
 
-    /* Flashcards */
-    .flashcard-wrap {
-      text-align: center;
-    }
+    .flashcard-wrap { text-align: center; }
 
     .flashcard {
       background: var(--it-white);
@@ -274,22 +229,8 @@
 
     .flashcard:active { transform: scale(0.98); }
 
-    .flashcard .lang-label {
-      font-size: 0.82rem;
-      color: var(--it-green);
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      font-weight: 700;
-    }
-
-    .flashcard .main-word {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.35;
-      word-break: break-word;
-    }
+    .flashcard .lang-label { font-size: 0.82rem; color: var(--it-green); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+    .flashcard .main-word { font-size: 1.65rem; font-weight: 800; color: var(--text); line-height: 1.35; word-break: break-word; }
 
     .flashcard.flipped {
       border-color: var(--it-red);
@@ -301,13 +242,7 @@
     .flashcard.flipped .lang-label { color: var(--it-red); }
     .flashcard.flipped .main-word { color: var(--it-red-dark); }
 
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
+    .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
 
     .btn {
       padding: 10px 18px;
@@ -322,37 +257,15 @@
     }
 
     .btn:hover { background: var(--it-green-dark); }
-    .btn.secondary {
-      background: var(--it-white);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .btn.secondary { background: var(--it-white); color: var(--text); border: 1px solid var(--border); }
     .btn.secondary:hover { background: #f1f5f3; }
     .btn.success { background: var(--it-green-dark); }
     .btn.danger { background: var(--it-red); }
     .btn.danger:hover { background: var(--it-red-dark); }
 
-    /* Quiz */
-    .quiz-box {
-      text-align: center;
-      max-width: 500px;
-      margin: 0 auto;
-    }
-
-    .quiz-word {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--it-green);
-      margin: 16px 0;
-      direction: ltr;
-      line-height: 1.35;
-    }
-
-    .quiz-options {
-      display: grid;
-      gap: 10px;
-      margin: 18px 0;
-    }
+    .quiz-box { text-align: center; max-width: 500px; margin: 0 auto; }
+    .quiz-word { font-size: 1.65rem; font-weight: 800; color: var(--it-green); margin: 16px 0; direction: ltr; line-height: 1.35; }
+    .quiz-options { display: grid; gap: 10px; margin: 18px 0; }
 
     .opt-btn {
       padding: 12px;
@@ -366,41 +279,14 @@
       transition: 0.15s;
     }
 
-    .opt-btn:hover {
-      background: var(--it-green-soft);
-      border-color: var(--it-green);
-    }
-    .opt-btn.correct {
-      background: var(--it-green-soft);
-      border-color: var(--it-green);
-      color: var(--it-green-dark);
-    }
-    .opt-btn.wrong {
-      background: var(--it-red-soft);
-      border-color: var(--it-red);
-      color: var(--it-red-dark);
-    }
+    .opt-btn:hover { background: var(--it-green-soft); border-color: var(--it-green); }
+    .opt-btn.correct { background: var(--it-green-soft); border-color: var(--it-green); color: var(--it-green-dark); }
+    .opt-btn.wrong { background: var(--it-red-soft); border-color: var(--it-red); color: var(--it-red-dark); }
 
-    .add-form {
-      display: grid;
-      gap: 12px;
-    }
-
-    .input-with-btn {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .input-with-btn input[type="text"] {
-      flex: 1;
-    }
-
-    .reverso-status {
-      font-size: 0.85rem;
-      color: var(--muted);
-      min-height: 20px;
-    }
+    .add-form { display: grid; gap: 12px; }
+    .input-with-btn { display: flex; gap: 8px; flex-wrap: wrap; }
+    .input-with-btn input[type="text"] { flex: 1; }
+    .reverso-status { font-size: 0.85rem; color: var(--muted); min-height: 20px; }
 
     .reverso-examples-box {
       margin-top: 10px;
@@ -413,18 +299,8 @@
       text-align: left;
     }
 
-    .reverso-examples-box h4 {
-      font-size: 0.85rem;
-      color: var(--it-green-dark);
-      margin-bottom: 8px;
-    }
-
-    .reverso-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .reverso-examples-box h4 { font-size: 0.85rem; color: var(--it-green-dark); margin-bottom: 8px; }
+    .reverso-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 
     .chip-btn {
       border: 1px solid var(--it-green);
@@ -437,36 +313,13 @@
       font-weight: 600;
     }
 
-    .chip-btn:hover {
-      background: var(--it-green-soft);
-    }
+    .chip-btn:hover { background: var(--it-green-soft); }
 
-    .example-item {
-      padding: 8px 0;
-      border-top: 1px dashed var(--border);
-      font-size: 0.86rem;
-      line-height: 1.45;
-    }
+    .example-item { padding: 8px 0; border-top: 1px dashed var(--border); font-size: 0.86rem; line-height: 1.45; }
+    .example-item .ex-it { color: var(--text); font-weight: 500; }
+    .example-item .ex-es { color: var(--it-red-dark); margin-top: 2px; }
+    .example-item em { background: #fff3b0; font-style: normal; font-weight: 700; padding: 0 2px; border-radius: 3px; }
 
-    .example-item .ex-it {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .example-item .ex-es {
-      color: var(--it-red-dark);
-      margin-top: 2px;
-    }
-
-    .example-item em {
-      background: #fff3b0;
-      font-style: normal;
-      font-weight: 700;
-      padding: 0 2px;
-      border-radius: 3px;
-    }
-
-    /* Modal لأمثلة Reverso */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -478,9 +331,7 @@
       z-index: 1000;
     }
 
-    .modal-overlay.open {
-      display: flex;
-    }
+    .modal-overlay.open { display: flex; }
 
     .modal-card {
       background: var(--card);
@@ -503,19 +354,8 @@
       padding-bottom: 10px;
     }
 
-    .modal-header h3 {
-      color: var(--it-green);
-      font-size: 1.1rem;
-      direction: ltr;
-    }
-
-    .stats {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 12px;
-      font-weight: 600;
-    }
+    .modal-header h3 { color: var(--it-green); font-size: 1.1rem; direction: ltr; }
+    .stats { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 12px; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -532,7 +372,6 @@
       <button class="tab-btn" onclick="showTab('add', this)">إضافة كلمة</button>
     </div>
 
-    <!-- القائمة -->
     <section id="list" class="panel active">
       <div class="controls">
         <input type="text" id="searchInput" placeholder="ابحث بالإيطالي أو الإسباني..." oninput="renderList()" />
@@ -542,7 +381,6 @@
       <div class="stats" id="listStats"></div>
     </section>
 
-    <!-- البطاقات -->
     <section id="cards" class="panel">
       <div class="flashcard-wrap">
         <p style="color: var(--muted);">اضغط على البطاقة عشان تقلبها وتشوف المعنى بالإسباني</p>
@@ -560,7 +398,6 @@
       </div>
     </section>
 
-    <!-- الاختبار -->
     <section id="quiz" class="panel">
       <div class="quiz-box">
         <p style="color: var(--muted);">اختر المعنى الصح بالإسباني:</p>
@@ -572,7 +409,6 @@
       </div>
     </section>
 
-    <!-- إضافة كلمة -->
     <section id="add" class="panel">
       <form class="add-form" onsubmit="addWord(event)">
         <div class="input-with-btn">
@@ -583,7 +419,6 @@
         <input type="text" id="newEs" placeholder="المعنى بالإسباني (مثال: el libro)" required dir="ltr" />
         <input type="text" id="newCat" placeholder="التصنيف (مثال: Lezione 11، أفعال...)" value="كلمات مضافة" />
         <button type="submit" class="btn">حفظ الكلمة</button>
-
         <div id="reversoExamplesBox" class="reverso-examples-box"></div>
       </form>
       <div style="margin-top:16px; text-align:center;">
@@ -592,7 +427,6 @@
     </section>
   </div>
 
-  <!-- نافذة أمثلة Reverso لأي كلمة في القائمة أو البطاقات -->
   <div id="reversoModal" class="modal-overlay" onclick="if(event.target===this) closeReversoModal()">
     <div class="modal-card">
       <div class="modal-header">
@@ -603,19 +437,14 @@
     </div>
   </div>
 
-  <!-- ملفات الكلمات: ضيف أي ملف جديد هنا بنفس السطر -->
   <script>window.wordPacks = window.wordPacks || [];</script>
   <script src="words_base.js"></script>
   <script src="words_extra.js"></script>
-  <!-- مثال لو أضفت ملف جديد مستقبلاً:
-  <script src="words_lezione11.js"></script>
-  -->
 
   <script>
     const STORAGE_KEY = "it_es_words_v2";
     const REVERSO_PROXY_URL = "https://reverso-proxy.dumdum-2824.workers.dev";
 
-    // تجميع كل ملفات الكلمات (سواء window.wordPacks أو window.extraWords)
     function collectExternalWords() {
       const all = [];
       if (Array.isArray(window.wordPacks)) {
@@ -629,10 +458,8 @@
       return all;
     }
 
-    // قراءة الكلمات المحفوظة في المتصفح (بما فيها علامات الحفظ ✓)
     let words = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
-    // دمج أي كلمات جديدة من الملفات الخارجية تلقائياً بدون مسح علامات الحفظ
     function mergeExternalWords() {
       const incoming = collectExternalWords();
       const existingKeys = new Set(words.map(w => w.it.toLowerCase() + "||" + (w.cat || "")));
@@ -679,7 +506,7 @@
     }
 
     function escapeAttr(str) {
-      return str.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     function renderList() {
@@ -727,4 +554,226 @@
     function deleteWord(idx) {
       words.splice(idx, 1);
       save();
-   
+      updateCategories();
+      renderList();
+    }
+
+    function addWord(e) {
+      e.preventDefault();
+      const it = document.getElementById("newIt").value.trim();
+      const es = document.getElementById("newEs").value.trim();
+      const cat = document.getElementById("newCat").value.trim() || "كلمات مضافة";
+      if (!it || !es) return;
+      words.unshift({ it, es, cat, learned: false });
+      save();
+      updateCategories();
+      renderList();
+      e.target.reset();
+      document.getElementById("reversoStatus").textContent = "";
+      document.getElementById("reversoExamplesBox").style.display = "none";
+      alert("تمت إضافة الكلمة بنجاح!");
+    }
+
+    function resetProgress() {
+      if (confirm("متأكد إنك عاوز تمسح علامات الحفظ وترجع الكلمات للبداية؟")) {
+        words.forEach(w => w.learned = false);
+        save();
+        renderList();
+      }
+    }
+
+    // Reverso Integration
+    async function queryReverso(text) {
+      const url = `${REVERSO_PROXY_URL}?text=${encodeURIComponent(text)}&from=italian&to=spanish`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function fetchFromReverso() {
+      const itInput = document.getElementById("newIt");
+      const esInput = document.getElementById("newEs");
+      const status = document.getElementById("reversoStatus");
+      const box = document.getElementById("reversoExamplesBox");
+      const btn = document.getElementById("reversoFetchBtn");
+
+      const word = itInput.value.trim();
+      if (!word) {
+        status.textContent = "اكتب الكلمة بالإيطالي الأول.";
+        return;
+      }
+
+      btn.disabled = true;
+      status.textContent = "جاري جلب الترجمة من Reverso...";
+      box.style.display = "none";
+
+      try {
+        const data = await queryReverso(word);
+        const translations = data.translations || [];
+        const examples = data.context?.examples || data.examples || [];
+
+        if (translations.length > 0) {
+          esInput.value = translations[0];
+          status.textContent = "تم جلب الترجمة بنجاح! تقدر تختار معنى تاني من الاقتراحات تحت.";
+        } else {
+          status.textContent = "ملقيناش ترجمة مباشرة للكلمة دي.";
+        }
+
+        let html = "";
+        if (translations.length > 0) {
+          html += `<h4>الترجمات المقترحة:</h4><div class="reverso-chips">`;
+          html += translations.slice(0, 6).map(t =>
+            `<button type="button" class="chip-btn" onclick="document.getElementById('newEs').value='${escapeAttr(t)}'">${t}</button>`
+          ).join("");
+          html += `</div>`;
+        }
+        if (examples.length > 0) {
+          html += `<h4>أمثلة في سياق:</h4>`;
+          html += examples.slice(0, 4).map(ex => `
+            <div class="example-item">
+              <div class="ex-it">${ex.source || ""}</div>
+              <div class="ex-es">${ex.target || ""}</div>
+            </div>
+          `).join("");
+        }
+
+        if (html) {
+          box.innerHTML = html;
+          box.style.display = "block";
+        }
+      } catch (err) {
+        status.textContent = "حصل خطأ في الاتصال بـ Reverso.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function openReversoModal(word) {
+      const modal = document.getElementById("reversoModal");
+      const title = document.getElementById("modalWordTitle");
+      const body = document.getElementById("modalBody");
+      title.textContent = word;
+      body.innerHTML = `<p style="text-align:center; direction:rtl; color:#5c6b63;">جاري تحميل الأمثلة...</p>`;
+      modal.classList.add("open");
+
+      try {
+        const data = await queryReverso(word);
+        const translations = data.translations || [];
+        const examples = data.context?.examples || data.examples || [];
+
+        let html = "";
+        if (translations.length > 0) {
+          html += `<div class="reverso-chips" style="margin-bottom:12px;">` +
+            translations.slice(0, 6).map(t => `<span class="chip-btn">${t}</span>`).join("") +
+            `</div>`;
+        }
+        if (examples.length > 0) {
+          html += examples.slice(0, 6).map(ex => `
+            <div class="example-item">
+              <div class="ex-it">${ex.source || ""}</div>
+              <div class="ex-es">${ex.target || ""}</div>
+            </div>
+          `).join("");
+        } else {
+          html += `<p style="text-align:center; direction:rtl; color:#5c6b63;">مفيش أمثلة متاحة للكلمة دي.</p>`;
+        }
+        body.innerHTML = html;
+      } catch (err) {
+        body.innerHTML = `<p style="text-align:center; direction:rtl; color:#CD212A;">فشل الاتصال بـ Reverso.</p>`;
+      }
+    }
+
+    function closeReversoModal() {
+      document.getElementById("reversoModal").classList.remove("open");
+    }
+
+    // Flashcards
+    function renderCard() {
+      if (words.length === 0) return;
+      cardIndex = cardIndex % words.length;
+      const w = words[cardIndex];
+      const card = document.getElementById("flashcard");
+      card.classList.toggle("flipped", cardFlipped);
+      document.getElementById("cardLang").textContent = cardFlipped ? "ESPAÑOL" : "ITALIANO";
+      document.getElementById("cardText").textContent = cardFlipped ? w.es : w.it;
+      document.getElementById("cardStats").textContent = `بطاقة ${cardIndex + 1} من ${words.length} (${w.cat})`;
+    }
+
+    function flipCard() {
+      cardFlipped = !cardFlipped;
+      renderCard();
+    }
+
+    function nextCard() {
+      cardFlipped = false;
+      cardIndex = (cardIndex + 1) % words.length;
+      renderCard();
+    }
+
+    function markCardLearned() {
+      words[cardIndex].learned = true;
+      save();
+      renderList();
+      nextCard();
+    }
+
+    function speakCurrentCard() {
+      if (words.length === 0) return;
+      speakText(words[cardIndex].it);
+    }
+
+    // Quiz
+    function nextQuiz() {
+      if (words.length < 4) return;
+      currentQuizWord = words[Math.floor(Math.random() * words.length)];
+      document.getElementById("quizWord").textContent = currentQuizWord.it;
+      document.getElementById("quizFeedback").textContent = "";
+
+      const options = [currentQuizWord];
+      while (options.length < 4) {
+        const rand = words[Math.floor(Math.random() * words.length)];
+        if (!options.includes(rand)) options.push(rand);
+      }
+      options.sort(() => Math.random() - 0.5);
+
+      const optsEl = document.getElementById("quizOptions");
+      optsEl.innerHTML = options.map(o => `
+        <button class="opt-btn" onclick="checkQuiz(this, '${escapeAttr(o.es)}')">${o.es}</button>
+      `).join("");
+    }
+
+    function checkQuiz(btn, chosen) {
+      const buttons = document.querySelectorAll(".opt-btn");
+      buttons.forEach(b => b.disabled = true);
+      const fb = document.getElementById("quizFeedback");
+      if (chosen === currentQuizWord.es) {
+        btn.classList.add("correct");
+        fb.textContent = "صح! عاش 👏";
+        fb.style.color = "#008C45";
+      } else {
+        btn.classList.add("wrong");
+        fb.textContent = `الإجابة الصح: ${currentQuizWord.es}`;
+        fb.style.color = "#CD212A";
+      }
+    }
+
+    // Text-to-Speech (Italian)
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "it-IT";
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+
+    mergeExternalWords();
+    updateCategories();
+    renderList();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
