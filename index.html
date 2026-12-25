@@ -584,196 +584,21 @@
 
     // Reverso Integration
     async function queryReverso(text) {
-      const url = `${REVERSO_PROXY_URL}?text=${encodeURIComponent(text)}&from=italian&to=spanish`;
+      const url = `${REVERSO_PROXY_URL}?q=${encodeURIComponent(text)}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     }
 
-    async function fetchFromReverso() {
-      const itInput = document.getElementById("newIt");
-      const esInput = document.getElementById("newEs");
-      const status = document.getElementById("reversoStatus");
-      const box = document.getElementById("reversoExamplesBox");
-      const btn = document.getElementById("reversoFetchBtn");
+    function parseReversoResponse(data) {
+      const results = data.contextResults?.results || [];
+      const translations = [];
+      const examples = [];
 
-      const word = itInput.value.trim();
-      if (!word) {
-        status.textContent = "اكتب الكلمة بالإيطالي الأول.";
-        return;
+      if (Array.isArray(data.translation)) {
+        data.translation.forEach(t => {
+          if (t && !translations.includes(t)) translations.push(t);
+        });
       }
 
-      btn.disabled = true;
-      status.textContent = "جاري جلب الترجمة من Reverso...";
-      box.style.display = "none";
-
-      try {
-        const data = await queryReverso(word);
-        const translations = data.translations || [];
-        const examples = data.context?.examples || data.examples || [];
-
-        if (translations.length > 0) {
-          esInput.value = translations[0];
-          status.textContent = "تم جلب الترجمة بنجاح! تقدر تختار معنى تاني من الاقتراحات تحت.";
-        } else {
-          status.textContent = "ملقيناش ترجمة مباشرة للكلمة دي.";
-        }
-
-        let html = "";
-        if (translations.length > 0) {
-          html += `<h4>الترجمات المقترحة:</h4><div class="reverso-chips">`;
-          html += translations.slice(0, 6).map(t =>
-            `<button type="button" class="chip-btn" onclick="document.getElementById('newEs').value='${escapeAttr(t)}'">${t}</button>`
-          ).join("");
-          html += `</div>`;
-        }
-        if (examples.length > 0) {
-          html += `<h4>أمثلة في سياق:</h4>`;
-          html += examples.slice(0, 4).map(ex => `
-            <div class="example-item">
-              <div class="ex-it">${ex.source || ""}</div>
-              <div class="ex-es">${ex.target || ""}</div>
-            </div>
-          `).join("");
-        }
-
-        if (html) {
-          box.innerHTML = html;
-          box.style.display = "block";
-        }
-      } catch (err) {
-        status.textContent = "حصل خطأ في الاتصال بـ Reverso.";
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    async function openReversoModal(word) {
-      const modal = document.getElementById("reversoModal");
-      const title = document.getElementById("modalWordTitle");
-      const body = document.getElementById("modalBody");
-      title.textContent = word;
-      body.innerHTML = `<p style="text-align:center; direction:rtl; color:#5c6b63;">جاري تحميل الأمثلة...</p>`;
-      modal.classList.add("open");
-
-      try {
-        const data = await queryReverso(word);
-        const translations = data.translations || [];
-        const examples = data.context?.examples || data.examples || [];
-
-        let html = "";
-        if (translations.length > 0) {
-          html += `<div class="reverso-chips" style="margin-bottom:12px;">` +
-            translations.slice(0, 6).map(t => `<span class="chip-btn">${t}</span>`).join("") +
-            `</div>`;
-        }
-        if (examples.length > 0) {
-          html += examples.slice(0, 6).map(ex => `
-            <div class="example-item">
-              <div class="ex-it">${ex.source || ""}</div>
-              <div class="ex-es">${ex.target || ""}</div>
-            </div>
-          `).join("");
-        } else {
-          html += `<p style="text-align:center; direction:rtl; color:#5c6b63;">مفيش أمثلة متاحة للكلمة دي.</p>`;
-        }
-        body.innerHTML = html;
-      } catch (err) {
-        body.innerHTML = `<p style="text-align:center; direction:rtl; color:#CD212A;">فشل الاتصال بـ Reverso.</p>`;
-      }
-    }
-
-    function closeReversoModal() {
-      document.getElementById("reversoModal").classList.remove("open");
-    }
-
-    // Flashcards
-    function renderCard() {
-      if (words.length === 0) return;
-      cardIndex = cardIndex % words.length;
-      const w = words[cardIndex];
-      const card = document.getElementById("flashcard");
-      card.classList.toggle("flipped", cardFlipped);
-      document.getElementById("cardLang").textContent = cardFlipped ? "ESPAÑOL" : "ITALIANO";
-      document.getElementById("cardText").textContent = cardFlipped ? w.es : w.it;
-      document.getElementById("cardStats").textContent = `بطاقة ${cardIndex + 1} من ${words.length} (${w.cat})`;
-    }
-
-    function flipCard() {
-      cardFlipped = !cardFlipped;
-      renderCard();
-    }
-
-    function nextCard() {
-      cardFlipped = false;
-      cardIndex = (cardIndex + 1) % words.length;
-      renderCard();
-    }
-
-    function markCardLearned() {
-      words[cardIndex].learned = true;
-      save();
-      renderList();
-      nextCard();
-    }
-
-    function speakCurrentCard() {
-      if (words.length === 0) return;
-      speakText(words[cardIndex].it);
-    }
-
-    // Quiz
-    function nextQuiz() {
-      if (words.length < 4) return;
-      currentQuizWord = words[Math.floor(Math.random() * words.length)];
-      document.getElementById("quizWord").textContent = currentQuizWord.it;
-      document.getElementById("quizFeedback").textContent = "";
-
-      const options = [currentQuizWord];
-      while (options.length < 4) {
-        const rand = words[Math.floor(Math.random() * words.length)];
-        if (!options.includes(rand)) options.push(rand);
-      }
-      options.sort(() => Math.random() - 0.5);
-
-      const optsEl = document.getElementById("quizOptions");
-      optsEl.innerHTML = options.map(o => `
-        <button class="opt-btn" onclick="checkQuiz(this, '${escapeAttr(o.es)}')">${o.es}</button>
-      `).join("");
-    }
-
-    function checkQuiz(btn, chosen) {
-      const buttons = document.querySelectorAll(".opt-btn");
-      buttons.forEach(b => b.disabled = true);
-      const fb = document.getElementById("quizFeedback");
-      if (chosen === currentQuizWord.es) {
-        btn.classList.add("correct");
-        fb.textContent = "صح! عاش 👏";
-        fb.style.color = "#008C45";
-      } else {
-        btn.classList.add("wrong");
-        fb.textContent = `الإجابة الصح: ${currentQuizWord.es}`;
-        fb.style.color = "#CD212A";
-      }
-    }
-
-    // Text-to-Speech (Italian)
-    function speakText(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "it-IT";
-      utter.rate = 0.9;
-      window.speechSynthesis.speak(utter);
-    }
-
-    mergeExternalWords();
-    updateCategories();
-    renderList();
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js");
-    }
-  </script>
-</body>
-</html>
+      
