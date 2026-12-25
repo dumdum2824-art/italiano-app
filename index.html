@@ -17,6 +17,7 @@
       --it-red-dark: #a61920;
       --it-red-soft: #fdeaea;
 
+      /* متغيرات الواجهة العامة */
       --bg: #f6f8f7;
       --card: #ffffff;
       --primary: var(--it-green);
@@ -33,15 +34,16 @@
     body {
       background: var(--bg);
       color: var(--text);
-      padding: 0 16px 32px;
+      padding: 0 14px 32px;
       min-height: 100vh;
     }
 
+    /* شريط علوي بألوان علم إيطاليا */
     body::before {
       content: "";
       display: block;
       height: 8px;
-      margin: 0 -16px 20px;
+      margin: 0 -14px 18px;
       background: linear-gradient(90deg, var(--it-green) 0%, var(--it-green) 33.3%, var(--it-white) 33.3%, var(--it-white) 66.6%, var(--it-red) 66.6%, var(--it-red) 100%);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
@@ -53,9 +55,9 @@
 
     header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       background: var(--card);
-      padding: 20px 16px;
+      padding: 18px 14px;
       border-radius: 16px;
       border: 1px solid var(--border);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
@@ -74,7 +76,7 @@
     }
 
     header h1 {
-      font-size: 1.9rem;
+      font-size: 1.75rem;
       margin-bottom: 6px;
       letter-spacing: 0.5px;
       background: linear-gradient(90deg, var(--it-green), #2c3e35, var(--it-red));
@@ -85,25 +87,26 @@
 
     header p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .tabs {
       display: flex;
       gap: 8px;
       justify-content: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
     .tab-btn {
-      padding: 10px 18px;
+      padding: 9px 15px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       border-radius: 10px;
       cursor: pointer;
       font-weight: 600;
+      font-size: 0.92rem;
       transition: 0.2s;
     }
 
@@ -124,7 +127,7 @@
       display: none;
       background: var(--card);
       border-radius: 16px;
-      padding: 22px;
+      padding: 18px;
       border: 1px solid var(--border);
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
     }
@@ -134,7 +137,7 @@
     .controls {
       display: flex;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
@@ -160,20 +163,18 @@
       gap: 10px;
     }
 
+    /* تنسيق جديد ومرتب: كل كلمة إيطالي في سطر، والإسباني في سطر منفصل تحتها */
     .word-row {
       display: flex;
-      flex-direction: column;
-      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
       border: 1px solid var(--border);
       border-right: 4px solid var(--it-green);
       border-radius: 12px;
       background: var(--it-white);
-      gap: 6px;
+      gap: 12px;
       transition: 0.15s;
-    }
-
-    .word-row.is-verb {
-      border-right-color: var(--it-red);
     }
 
     .word-row:hover {
@@ -184,55 +185,46 @@
     .word-row.learned {
       background: var(--it-green-soft);
       border-color: #9ad1b2;
-    }
-
-    .row-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      border-right-color: var(--it-green-dark);
     }
 
     .pair {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
       flex: 1;
       direction: ltr;
       text-align: left;
-      flex-wrap: wrap;
+      min-width: 0;
     }
 
     .it-word {
       font-weight: 700;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       color: var(--it-green);
-    }
-
-    .word-row.is-verb .it-word {
-      color: var(--it-red-dark);
+      line-height: 1.35;
+      word-break: break-word;
     }
 
     .es-word {
       font-weight: 600;
-      color: var(--text);
+      font-size: 0.92rem;
+      color: var(--it-red);
+      line-height: 1.35;
+      word-break: break-word;
     }
 
-    .sep { color: var(--muted); font-weight: bold; }
-
-    .ex-line {
-      font-size: 0.85rem;
-      color: var(--muted);
-      direction: ltr;
-      text-align: left;
-      background: #f3f6f4;
-      padding: 6px 10px;
-      border-radius: 8px;
+    .right-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       background: var(--it-red-soft);
       color: var(--it-red-dark);
       padding: 3px 9px;
@@ -241,23 +233,18 @@
       font-weight: 600;
     }
 
-    .badge.cat-word {
-      background: var(--it-green-soft);
-      color: var(--it-green-dark);
-    }
-
     .actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
     }
 
     .icon-btn {
       border: 1px solid var(--border);
       background: var(--it-white);
       border-radius: 8px;
-      padding: 5px 9px;
+      padding: 5px 8px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       transition: 0.15s;
     }
 
@@ -276,9 +263,9 @@
       border: 2px solid var(--it-green);
       border-top: 8px solid var(--it-green);
       border-radius: 18px;
-      padding: 44px 20px;
-      margin: 18px auto;
-      max-width: 480px;
+      padding: 46px 20px;
+      margin: 16px auto;
+      max-width: 460px;
       cursor: pointer;
       user-select: none;
       direction: ltr;
@@ -289,7 +276,7 @@
     .flashcard:active { transform: scale(0.98); }
 
     .flashcard .lang-label {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--it-green);
       margin-bottom: 10px;
       text-transform: uppercase;
@@ -298,15 +285,11 @@
     }
 
     .flashcard .main-word {
-      font-size: 1.85rem;
+      font-size: 1.65rem;
       font-weight: 800;
       color: var(--text);
-    }
-
-    .flashcard .card-ex {
-      margin-top: 14px;
-      font-size: 0.92rem;
-      color: var(--muted);
+      line-height: 1.35;
+      word-break: break-word;
     }
 
     .flashcard.flipped {
@@ -358,11 +341,12 @@
     }
 
     .quiz-word {
-      font-size: 1.9rem;
+      font-size: 1.65rem;
       font-weight: 800;
       color: var(--it-green);
       margin: 16px 0;
       direction: ltr;
+      line-height: 1.35;
     }
 
     .quiz-options {
@@ -376,7 +360,7 @@
       border: 1px solid var(--border);
       background: var(--it-white);
       border-radius: 10px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
       cursor: pointer;
       direction: ltr;
@@ -416,7 +400,7 @@
   <div class="container">
     <header>
       <h1>Italiano ↔ Español</h1>
-      <p>Nuovo Espresso Plus 1 (Lezioni 1–5) — أفعال، كلمات بأدوات التعريف، وتعبيرات شائعة</p>
+      <p>Nuovo Espresso Plus 1 (Lezioni 1–5) | حفظ الكلمات مع النطق الصوتي</p>
     </header>
 
     <div class="tabs">
@@ -429,13 +413,8 @@
     <!-- القائمة -->
     <section id="list" class="panel active">
       <div class="controls">
-        <input type="text" id="searchInput" placeholder="ابحث بالإيطالي أو الإسباني أو المثال..." oninput="renderList()" />
-        <select id="catFilter" onchange="renderList()">
-          <option value="الكل">الكل</option>
-          <option value="أفعال">الأفعال فقط</option>
-          <option value="كلمات">الكلمات فقط (بأدوات التعريف)</option>
-          <option value="تعبيرات وأسئلة">التعبيرات والأسئلة</option>
-        </select>
+        <input type="text" id="searchInput" placeholder="ابحث بالإيطالي أو الإسباني..." oninput="renderList()" />
+        <select id="catFilter" onchange="renderList()"></select>
       </div>
       <div id="wordList" class="word-list"></div>
       <div class="stats" id="listStats"></div>
@@ -444,11 +423,10 @@
     <!-- البطاقات -->
     <section id="cards" class="panel">
       <div class="flashcard-wrap">
-        <p style="color: var(--muted);">اضغط على البطاقة عشان تقلبها وتشوف المعنى بالإسباني وأشهر تعبير</p>
+        <p style="color: var(--muted);">اضغط على البطاقة عشان تقلبها وتشوف المعنى بالإسباني</p>
         <div id="flashcard" class="flashcard" onclick="flipCard()">
           <div class="lang-label" id="cardLang">ITALIANO</div>
           <div class="main-word" id="cardText">Ciao</div>
-          <div class="card-ex" id="cardEx"></div>
         </div>
         <div class="btn-row">
           <button class="btn secondary" onclick="speakCurrentCard()">🔊 نطق</button>
@@ -474,14 +452,9 @@
     <!-- إضافة كلمة -->
     <section id="add" class="panel">
       <form class="add-form" onsubmit="addWord(event)">
-        <input type="text" id="newIt" placeholder="الكلمة أو الفعل بالإيطالي (مثال: il libro)" required dir="ltr" />
+        <input type="text" id="newIt" placeholder="الكلمة بالإيطالي (مثال: il libro)" required dir="ltr" />
         <input type="text" id="newEs" placeholder="المعنى بالإسباني (مثال: el libro)" required dir="ltr" />
-        <select id="newCat">
-          <option value="كلمات">كلمات (بأداة التعريف)</option>
-          <option value="أفعال">أفعال</option>
-          <option value="تعبيرات وأسئلة">تعبيرات وأسئلة</option>
-        </select>
-        <input type="text" id="newEx" placeholder="أشهر تعبير أو مثال مع الكلمة (اختياري)" dir="ltr" />
+        <input type="text" id="newCat" placeholder="التصنيف (مثال: Lezione 6، أفعال...)" value="كلمات مضافة" />
         <button type="submit" class="btn">حفظ الكلمة</button>
       </form>
       <div style="margin-top:16px; text-align:center;">
@@ -493,2648 +466,3320 @@
   <script>
     const defaultWords = [
       {
-            "it": "Essere",
-            "es": "Ser / Estar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 1)",
-            "ex": "Essere di... (من أصل...) / Essere pronto (جاهز)",
+            "it": "i primi contatti",
+            "es": "los primeros contactos",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "Chiamarsi",
-            "es": "Llamarse",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 1)",
-            "ex": "Come ti chiami? / Mi chiamo...",
-            "learned": false
-      },
-      {
-            "it": "Fare",
-            "es": "Hacer",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Fare conoscenza (يتعرف) / Fare la spesa (يتسوق) / Fare una passeggiata",
-            "learned": false
-      },
-      {
-            "it": "Indovinare",
-            "es": "Adivinar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Indovinare il numero / Indovinare l'età",
-            "learned": false
-      },
-      {
-            "it": "Stare",
-            "es": "Estar / Encontrarse",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Come stai? / Stare bene / Stare male / Stare sui social",
-            "learned": false
-      },
-      {
-            "it": "Presentare",
-            "es": "Presentar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Presentare un amico / Piacere di presentarmi",
-            "learned": false
-      },
-      {
-            "it": "Parlare",
-            "es": "Hablar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Parlare italiano / Parlare molto bene / Parlare di lavoro",
-            "learned": false
-      },
-      {
-            "it": "Incontrare",
-            "es": "Encontrar / Conocer",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Incontrare un amico / Incontrare una persona",
-            "learned": false
-      },
-      {
-            "it": "Seguire",
-            "es": "Seguir",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Seguire un corso / Seguire un programma",
-            "learned": false
-      },
-      {
-            "it": "Studiare",
-            "es": "Estudiar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Studiare italiano / Studiare all'università",
-            "learned": false
-      },
-      {
-            "it": "Lavorare",
-            "es": "Trabajar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Lavorare in ufficio / Lavorare in giardino / Dove lavori?",
-            "learned": false
-      },
-      {
-            "it": "Abitare",
-            "es": "Vivir (residir)",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Dove abiti? / Abitare in centro",
-            "learned": false
-      },
-      {
-            "it": "Avere",
-            "es": "Tener / Haber",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Avere bisogno di... / Avere fame / Avere 20 anni",
-            "learned": false
-      },
-      {
-            "it": "Cercare",
-            "es": "Buscar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Cercare casa / Cercare lavoro / Cercare una camera",
-            "learned": false
-      },
-      {
-            "it": "Inviare",
-            "es": "Enviar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 2)",
-            "ex": "Inviare un messaggio / Inviare una mail",
-            "learned": false
-      },
-      {
-            "it": "Prendere",
-            "es": "Tomar / Coger / Pedir",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 3)",
-            "ex": "Prendere un caffè / Prendere il treno / Che cosa prende?",
-            "learned": false
-      },
-      {
-            "it": "Accomodarsi",
-            "es": "Acomodarse / Sentarse / Pasar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 3)",
-            "ex": "Si accomodi! / Accomodatevi pure!",
-            "learned": false
-      },
-      {
-            "it": "Volere",
-            "es": "Querer",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 3)",
-            "ex": "Vorrei... (أودّ - صيغة مهذبة للطلب) / Volere un caffè",
-            "learned": false
-      },
-      {
-            "it": "Conoscere",
-            "es": "Conocer",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 3)",
-            "ex": "Quali piatti conosci? / Conoscere una città",
-            "learned": false
-      },
-      {
-            "it": "Preferire (-isc)",
-            "es": "Preferir",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 3)",
-            "ex": "Preferisco l'acqua naturale / Che cosa preferisci?",
-            "learned": false
-      },
-      {
-            "it": "Mancare",
-            "es": "Faltar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 3)",
-            "ex": "Che cosa manca sul tavolo? / Mi manchi",
-            "learned": false
-      },
-      {
-            "it": "Desiderare",
-            "es": "Desear / Querer",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 3)",
-            "ex": "Che cosa desidera? (سؤال الجرسون) / Desiderare qualcosa",
-            "learned": false
-      },
-      {
-            "it": "Amare",
-            "es": "Amar / Encantar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 3)",
-            "ex": "Amare la cucina italiana / Amare viaggiare",
-            "learned": false
-      },
-      {
-            "it": "Cucinare",
-            "es": "Cocinar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 3)",
-            "ex": "Cucinare la pasta / Sapere cucinare bene",
-            "learned": false
-      },
-      {
-            "it": "Bere",
-            "es": "Beber",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 3)",
-            "ex": "Bere acqua / Bere un caffè / Che cosa bevi?",
-            "learned": false
-      },
-      {
-            "it": "Mangiare",
-            "es": "Comer",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 3)",
-            "ex": "Mangiare fuori / Mangiare bene / Buon appetito!",
-            "learned": false
-      },
-      {
-            "it": "Ordinare",
-            "es": "Pedir / Ordenar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 3)",
-            "ex": "Ordinare da mangiare / Ordinare al ristorante",
-            "learned": false
-      },
-      {
-            "it": "Giocare",
-            "es": "Jugar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Giocare a calcio / Giocare a tennis / Giocare a carte",
-            "learned": false
-      },
-      {
-            "it": "Leggere",
-            "es": "Leer",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Leggere un libro / Leggere un fumetto / Leggere le notizie",
-            "learned": false
-      },
-      {
-            "it": "Ballare",
-            "es": "Bailar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Ballare il tango / Ballare in discoteca",
-            "learned": false
-      },
-      {
-            "it": "Andare",
-            "es": "Ir",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Andare al cinema / Andare a teatro / Andare in bicicletta",
-            "learned": false
-      },
-      {
-            "it": "Correre",
-            "es": "Correr",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Correre nel parco / Fare una corsa",
-            "learned": false
-      },
-      {
-            "it": "Dipingere",
-            "es": "Pintar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Dipingere un quadro / Mi piace dipingere",
-            "learned": false
-      },
-      {
-            "it": "Guardare",
-            "es": "Mirar / Ver",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Guardare le notizie / Guardare una serie tv",
-            "learned": false
-      },
-      {
-            "it": "Chattare",
-            "es": "Chatear",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Chattare con gli amici / Chattare sul telefono",
-            "learned": false
-      },
-      {
-            "it": "Usare",
-            "es": "Usar / Utilizar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Usare il computer / Usare il telefono",
-            "learned": false
-      },
-      {
-            "it": "Ascoltare",
-            "es": "Escuchar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Ascoltare la musica / Ascoltare il professore",
-            "learned": false
-      },
-      {
-            "it": "Imparare",
-            "es": "Aprender",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Imparare l'italiano / Imparare qualcosa di nuovo",
-            "learned": false
-      },
-      {
-            "it": "Suonare",
-            "es": "Tocar (un instrumento)",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Suonare la chitarra / Suonare il pianoforte",
-            "learned": false
-      },
-      {
-            "it": "Uscire",
-            "es": "Salir",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Uscire con gli amici / Uscire di casa / Uscire il fine settimana",
-            "learned": false
-      },
-      {
-            "it": "Visitare",
-            "es": "Visitar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Visitare una città / Visitare un museo",
-            "learned": false
-      },
-      {
-            "it": "Viaggiare",
-            "es": "Viajar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Mi piace viaggiare / Viaggiare in treno",
-            "learned": false
-      },
-      {
-            "it": "Odiare",
-            "es": "Odiar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 4)",
-            "ex": "Odiare il traffico / Non mi piace, lo odio",
-            "learned": false
-      },
-      {
-            "it": "Potere",
-            "es": "Poder",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Posso entrare? / Potere fare qualcosa",
-            "learned": false
-      },
-      {
-            "it": "Vivere",
-            "es": "Vivir",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Vivere in Italia / Vivere bene",
-            "learned": false
-      },
-      {
-            "it": "Restare",
-            "es": "Quedarse / Permanecer",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Restare a casa / Restare due giorni",
-            "learned": false
-      },
-      {
-            "it": "Passare",
-            "es": "Pasar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Passare il fine settimana / Passare le vacanze",
-            "learned": false
-      },
-      {
-            "it": "Costare",
-            "es": "Costar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Quanto costa? / Costare tanto / Costare poco",
-            "learned": false
-      },
-      {
-            "it": "Venire",
-            "es": "Venir",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Venire a cena / Da dove vieni?",
-            "learned": false
-      },
-      {
-            "it": "Dovere",
-            "es": "Deber / Tener que",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Dovere studiare / Dovere partire",
-            "learned": false
-      },
-      {
-            "it": "Partire",
-            "es": "Partir / Salir (de viaje)",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Partire domani / Partire per le vacanze",
-            "learned": false
-      },
-      {
-            "it": "Prenotare",
-            "es": "Reservar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Prenotare un tavolo / Prenotare una camera",
-            "learned": false
-      },
-      {
-            "it": "Arrivare",
-            "es": "Llegar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Arrivare in ritardo / Arrivare subito / Arrivo!",
-            "learned": false
-      },
-      {
-            "it": "Entrare",
-            "es": "Entrar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Entrare in stanza / Posso entrare?",
-            "learned": false
-      },
-      {
-            "it": "Capire (-isc)",
-            "es": "Entender / Comprender",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Non capisco / Capire bene l'italiano",
-            "learned": false
-      },
-      {
-            "it": "Ringraziare",
-            "es": "Agradecer",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Ti ringrazio / Ringraziare qualcuno per...",
-            "learned": false
-      },
-      {
-            "it": "Funzionare",
-            "es": "Funcionar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Non funziona! / Il condizionatore non funziona",
-            "learned": false
-      },
-      {
-            "it": "Spegnere",
-            "es": "Apagar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Spegnere la luce / Spegnere la TV",
-            "learned": false
-      },
-      {
-            "it": "Controllare",
-            "es": "Revisar / Controlar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Controllare la camera / Controllare un problema",
-            "learned": false
-      },
-      {
-            "it": "Rompersi",
-            "es": "Romperse / Estropearse",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Si è rotto! / Il telefono si è rotto",
-            "learned": false
-      },
-      {
-            "it": "Gocciolare",
-            "es": "Gotear",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "Il rubinetto gocciola (الحنفية بتنقط)",
-            "learned": false
-      },
-      {
-            "it": "Finire (-isc)",
-            "es": "Terminar / Acabar",
-            "cat": "أفعال",
-            "sub": "فعل (Lezione 5)",
-            "ex": "È finito / Finire il lavoro / Finire la carta igienica",
-            "learned": false
-      },
-      {
-            "it": "l'operaio / l'operaia",
-            "es": "el obrero / la obrera",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Un operaio in fabbrica",
-            "learned": false
-      },
-      {
-            "it": "il sale",
-            "es": "la sal",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un po' di sale / Sale e pepe",
-            "learned": false
-      },
-      {
-            "it": "il numero",
-            "es": "el número",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "Il numero di telefono / Che numero è?",
-            "learned": false
-      },
-      {
-            "it": "il tiramisù",
-            "es": "el tiramisú",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Una fetta di tiramisù",
-            "learned": false
-      },
-      {
-            "it": "il cucchiaio",
-            "es": "la cuchara",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un cucchiaio per la minestra",
-            "learned": false
-      },
-      {
-            "it": "il parcheggio",
-            "es": "el aparcamiento / parking",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Parcheggio gratis in strada",
-            "learned": false
-      },
-      {
-            "it": "il prezzo",
-            "es": "el precio",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "A buon prezzo / Prezzo fisso",
-            "learned": false
-      },
-      {
-            "it": "il minestrone",
-            "es": "la sopa de verduras (minestrone)",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un piatto caldo di minestrone",
-            "learned": false
-      },
-      {
-            "it": "il cuscino",
-            "es": "la almohada / el cojín",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Un cuscino comodo",
-            "learned": false
-      },
-      {
-            "it": "l'infermiere / l'infermiera",
-            "es": "el enfermero / la enfermera",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Lavorare in ospedale come infermiere",
-            "learned": false
-      },
-      {
-            "it": "la specialità",
-            "es": "la especialidad",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "La specialità della casa",
-            "learned": false
-      },
-      {
-            "it": "il padrone di casa",
-            "es": "el propietario / casero",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Parlare con il padrone di casa",
-            "learned": false
-      },
-      {
-            "it": "il fotografo / la fotografa",
-            "es": "el fotógrafo / la fotógrafa",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Lavorare in uno studio fotografico",
-            "learned": false
-      },
-      {
-            "it": "la frittura",
-            "es": "la fritura",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Frittura mista di pesce",
-            "learned": false
-      },
-      {
-            "it": "la birra",
-            "es": "la cerveza",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Una birra media / Una birra piccola",
-            "learned": false
-      },
-      {
-            "it": "il cappuccino",
-            "es": "el capuchino",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Cappuccino e cornetto (الفطور الإيطالي الكلاسيكي)",
-            "learned": false
-      },
-      {
-            "it": "la persona",
-            "es": "la persona",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Una brava persona / Quante persone?",
-            "learned": false
-      },
-      {
-            "it": "il mezzogiorno",
-            "es": "el mediodía",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "A mezzogiorno",
-            "learned": false
-      },
-      {
-            "it": "l'appartamento",
-            "es": "el apartamento / piso",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Un appartamento spazioso / Affittare un appartamento",
-            "learned": false
-      },
-      {
-            "it": "il pagamento",
-            "es": "el pago",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Pagamento in contanti / con carta",
-            "learned": false
-      },
-      {
-            "it": "l'attività",
-            "es": "la actividad",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Un'attività interessante / Attività nel tempo libero",
-            "learned": false
-      },
-      {
-            "it": "il pianoforte",
-            "es": "el piano",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Suonare il pianoforte",
-            "learned": false
-      },
-      {
-            "it": "il pomodoro",
-            "es": "el tomate",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Sugo al pomodoro / Insalata di pomodori",
-            "learned": false
-      },
-      {
-            "it": "il servizio",
-            "es": "el servicio",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Servizio incluso / Un ottimo servizio",
-            "learned": false
-      },
-      {
-            "it": "il bar",
-            "es": "la cafetería / el bar",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Fare colazione al bar",
-            "learned": false
-      },
-      {
-            "it": "il condizionatore",
-            "es": "el aire acondicionado",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Accendere / Spegnere il condizionatore",
-            "learned": false
-      },
-      {
-            "it": "la stagione",
-            "es": "la temporada / estación",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Frutta di stagione / Verdura di stagione",
-            "learned": false
-      },
-      {
-            "it": "la sistemazione",
-            "es": "el alojamiento",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "La sistemazione ideale / Trovare una sistemazione",
-            "learned": false
-      },
-      {
-            "it": "la vista",
-            "es": "la vista",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Una vista panoramica / Vista sul mare",
-            "learned": false
-      },
-      {
-            "it": "la sala banchetti",
-            "es": "el salón de banquetes",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Una sala banchetti per feste",
-            "learned": false
-      },
-      {
-            "it": "la saponetta",
-            "es": "la pastilla de jabón",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Una saponetta per le mani",
-            "learned": false
-      },
-      {
-            "it": "la bruschetta",
-            "es": "la bruschetta (pan tostado)",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Bruschetta al pomodoro",
-            "learned": false
-      },
-      {
-            "it": "la carne",
-            "es": "la carne",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Mangiare carne / Carne alla griglia",
-            "learned": false
-      },
-      {
-            "it": "l'asciugamano",
-            "es": "la toalla",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Un asciugamano pulito",
-            "learned": false
-      },
-      {
-            "it": "l'incontro",
-            "es": "el encuentro",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "Il primo incontro / Un incontro di lavoro",
-            "learned": false
-      },
-      {
-            "it": "la musica",
-            "es": "la música",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Ascoltare la musica / Musica classica / Musica rock",
-            "learned": false
-      },
-      {
-            "it": "il riso",
-            "es": "el arroz",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Riso in bianco / Insalata di riso",
-            "learned": false
-      },
-      {
-            "it": "il messaggio",
-            "es": "el mensaje",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Inviare un messaggio / Un messaggio vocale",
-            "learned": false
-      },
-      {
-            "it": "le terme",
-            "es": "las termas / balneario",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Andare alle terme (تُستخدم جمع مؤنث دائماً)",
-            "learned": false
-      },
-      {
-            "it": "l'olio",
-            "es": "el aceite",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Olio d'oliva / Olio e aceto",
-            "learned": false
-      },
-      {
-            "it": "il tempo",
-            "es": "el tiempo",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Non ho tempo / Tempo libero",
-            "learned": false
-      },
-      {
-            "it": "il segreto",
-            "es": "el secreto",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "È un segreto! / Un numero segreto",
-            "learned": false
-      },
-      {
-            "it": "il telecomando",
-            "es": "el mando a distancia",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Il telecomando della TV",
-            "learned": false
-      },
-      {
-            "it": "la scuola di lingue",
-            "es": "la escuela de idiomas",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Studiare in una scuola di lingue",
-            "learned": false
-      },
-      {
-            "it": "il farmacista / la farmacista",
-            "es": "el / la farmacéutico(a)",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Chiedere al farmacista",
-            "learned": false
-      },
-      {
-            "it": "il posto",
-            "es": "el lugar / sitio",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Un bel posto / Posto di lavoro",
-            "learned": false
-      },
-      {
-            "it": "il peperone",
-            "es": "el pimiento",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Peperoni arrosto / Pizza ai peperoni",
-            "learned": false
-      },
-      {
-            "it": "il vino",
-            "es": "el vino",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Vino rosso / Vino bianco / Un bicchiere di vino",
-            "learned": false
-      },
-      {
-            "it": "l'alfabeto",
-            "es": "el alfabeto",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "L'alfabeto italiano ha 21 lettere",
-            "learned": false
-      },
-      {
-            "it": "la recensione",
-            "es": "la reseña / opinión",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Leggere le recensioni online",
-            "learned": false
-      },
-      {
-            "it": "la veranda",
-            "es": "la terraza cubierta / porche",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Mangiare in veranda / All'aperto",
-            "learned": false
-      },
-      {
-            "it": "la conversazione",
-            "es": "la conversación",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "In cambio di conversazione in italiano",
-            "learned": false
-      },
-      {
-            "it": "la lettera",
-            "es": "la letra / la carta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "Una lettera dell'alfabeto / Scrivere una lettera",
-            "learned": false
-      },
-      {
-            "it": "la melanzana",
-            "es": "la berenjena",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Melanzane alla parmigiana",
-            "learned": false
-      },
-      {
-            "it": "l'antipasto",
-            "es": "el entrante / aperitivo",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Per antipasto una bruschetta",
-            "learned": false
-      },
-      {
-            "it": "il signore (il signor)",
-            "es": "el señor",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "Il signor Rossi (مع الاسم نحذف الـ e)",
-            "learned": false
-      },
-      {
-            "it": "il gioco",
-            "es": "el juego",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Un gioco da tavolo (لعبة طاولة) / Fare un gioco",
-            "learned": false
-      },
-      {
-            "it": "il secondo piatto",
-            "es": "el segundo plato",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Come secondo una bistecca",
-            "learned": false
-      },
-      {
-            "it": "la prenotazione",
-            "es": "la reserva",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "È gradita la prenotazione / Fare una prenotazione",
-            "learned": false
-      },
-      {
-            "it": "il tennis",
-            "es": "el tenis",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Giocare a tennis",
-            "learned": false
-      },
-      {
-            "it": "la spremuta",
-            "es": "el zumo recién exprimido",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Una spremuta d'arancia",
-            "learned": false
-      },
-      {
-            "it": "la cucina",
-            "es": "la cocina",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Una cucina attrezzata / Cucina toscana",
-            "learned": false
-      },
-      {
-            "it": "la pasta",
-            "es": "la pasta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Pasta fatta in casa / Un piatto di pasta",
-            "learned": false
-      },
-      {
-            "it": "il bagno",
-            "es": "el baño",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Un bagno con doccia / Il bagno è libero",
-            "learned": false
-      },
-      {
-            "it": "il professore / la professoressa",
-            "es": "el profesor / la profesora",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "Il professore d'italiano",
-            "learned": false
-      },
-      {
-            "it": "la sera",
-            "es": "la tarde-noche / noche",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Stasera / La sera / Buona sera",
-            "learned": false
-      },
-      {
-            "it": "la valigia",
-            "es": "la maleta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Fare la valigia / Preparare le valigie",
-            "learned": false
-      },
-      {
-            "it": "l'insalata",
-            "es": "la ensalada",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un'insalata mista / Un'insalata verde",
-            "learned": false
-      },
-      {
-            "it": "la macedonia",
-            "es": "la macedonia de frutas",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Una macedonia di frutta fresca",
-            "learned": false
-      },
-      {
-            "it": "la marmellata",
-            "es": "la mermelada",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Pane e marmellata / Cornetto alla marmellata",
-            "learned": false
-      },
-      {
-            "it": "il tramezzino",
-            "es": "el sándwich de pan de molde",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un tramezzino al bar",
-            "learned": false
-      },
-      {
-            "it": "l'ospedale",
-            "es": "el hospital",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Andare all'ospedale / Lavorare in ospedale",
-            "learned": false
-      },
-      {
-            "it": "il bicchiere",
-            "es": "el vaso / la copa",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un bicchiere d'acqua / Un bicchiere di vino",
-            "learned": false
-      },
-      {
-            "it": "l'agriturismo",
-            "es": "el agroturismo (turismo rural)",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Passare il weekend in agriturismo",
-            "learned": false
-      },
-      {
-            "it": "il pesce",
-            "es": "el pescado",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Cucina di pesce / Frittura di pesce",
-            "learned": false
-      },
-      {
-            "it": "il supermercato",
-            "es": "el supermercado",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Fare la spesa al supermercato",
-            "learned": false
-      },
-      {
-            "it": "la famiglia",
-            "es": "la familia",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Una famiglia grande / Stare in famiglia",
-            "learned": false
-      },
-      {
-            "it": "il gambero",
-            "es": "la gamba / el camarón",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Gamberi arrosto / Pasta ai gamberi",
-            "learned": false
-      },
-      {
-            "it": "il termosifone",
-            "es": "el radiador",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Il termosifone è freddo",
-            "learned": false
-      },
-      {
-            "it": "il primo piatto",
-            "es": "el primer plato",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Per primo prendo gli spaghetti",
-            "learned": false
-      },
-      {
-            "it": "l'impiegato / l'impiegata",
-            "es": "el empleado / la empleada",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Lavorare come impiegato in ufficio",
+            "it": "buona sera",
+            "es": "buenas tardes / noches",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
             "it": "il dottore / la dottoressa",
             "es": "el doctor / la doctora",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "Buongiorno, dottore!",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "il compleanno",
-            "es": "el cumpleaños",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Buon compleanno! / Festa di compleanno",
+            "it": "buongiorno",
+            "es": "buenos días",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "il letto matrimoniale",
-            "es": "la cama de matrimonio",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Camera con letto matrimoniale",
-            "learned": false
-      },
-      {
-            "it": "la doccia",
-            "es": "la ducha",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Fare la doccia / Bagno con doccia",
-            "learned": false
-      },
-      {
-            "it": "la fabbrica",
-            "es": "la fábrica",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "L'operaio lavora in fabbrica",
-            "learned": false
-      },
-      {
-            "it": "il cinema",
-            "es": "el cine",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Andare al cinema",
-            "learned": false
-      },
-      {
-            "it": "la sedia",
-            "es": "la silla",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Sedersi sulla sedia",
-            "learned": false
-      },
-      {
-            "it": "la patata",
-            "es": "la patata / la papa",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Patate fritte / Purè di patate",
-            "learned": false
-      },
-      {
-            "it": "l'agenzia pubblicitaria",
-            "es": "la agencia de publicidad",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Lavorare in un'agenzia pubblicitaria",
-            "learned": false
-      },
-      {
-            "it": "il cibo",
-            "es": "la comida",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Cibo biologico / Cibo a km zero",
-            "learned": false
-      },
-      {
-            "it": "lo sport",
-            "es": "el deporte",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Fare sport / Che sport fai?",
-            "learned": false
-      },
-      {
-            "it": "il tovagliolo",
-            "es": "la servilleta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un tovagliolo di carta",
-            "learned": false
-      },
-      {
-            "it": "il basso",
-            "es": "el bajo (instrumento)",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Suonare il basso",
-            "learned": false
-      },
-      {
-            "it": "il cucchiaino",
-            "es": "la cucharita",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un cucchiaino per il caffè",
-            "learned": false
-      },
-      {
-            "it": "la colazione",
-            "es": "el desayuno",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Colazione inclusa / Fare colazione",
-            "learned": false
-      },
-      {
-            "it": "il costume da bagno",
-            "es": "el bañador / traje de baño",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Portare il costume da bagno",
-            "learned": false
-      },
-      {
-            "it": "il direttore / la direttrice",
-            "es": "el director / la directora",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Il direttore dell'agenzia",
-            "learned": false
-      },
-      {
-            "it": "la pera",
-            "es": "la pera",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Una pera matura",
-            "learned": false
-      },
-      {
-            "it": "le notizie",
-            "es": "las noticias",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Guardare le notizie / Leggere le notizie",
-            "learned": false
-      },
-      {
-            "it": "il coltello",
-            "es": "el cuchillo",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Coltello e forchetta",
-            "learned": false
-      },
-      {
-            "it": "lo zio / la zia",
-            "es": "el tío / la tía",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "A casa di mio zio (بدون أداة تعريف مع المفرد العائلي)",
-            "learned": false
-      },
-      {
-            "it": "l'economia",
-            "es": "la economía",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Studiare economia",
-            "learned": false
-      },
-      {
-            "it": "la piscina",
-            "es": "la piscina",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Nuotare in piscina / Andare in piscina",
-            "learned": false
-      },
-      {
-            "it": "la cotoletta",
-            "es": "la chuleta empanada",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Cotoletta alla milanese",
-            "learned": false
-      },
-      {
-            "it": "il giorno",
-            "es": "el día",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Giorno di chiusura / Che giorno è oggi?",
-            "learned": false
-      },
-      {
-            "it": "la notte",
-            "es": "la noche",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "A notte (لليلة الواحدة) / Buonanotte!",
-            "learned": false
-      },
-      {
-            "it": "la mozzarella",
-            "es": "la mozzarella",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Pomodoro e mozzarella / Pizza margherita",
-            "learned": false
-      },
-      {
-            "it": "lo strumento",
-            "es": "el instrumento",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Suonare uno strumento musicale",
-            "learned": false
-      },
-      {
-            "it": "la pizza",
-            "es": "la pizza",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Pizza margherita / Andare in pizzeria",
-            "learned": false
-      },
-      {
-            "it": "la libreria",
-            "es": "la librería",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Andare in libreria (محل بيع الكتب، ليس المكتبة العامة)",
-            "learned": false
-      },
-      {
-            "it": "l'aperitivo",
-            "es": "el aperitivo",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Fare un aperitivo / Prendere l'aperitivo",
-            "learned": false
-      },
-      {
-            "it": "l'aceto",
-            "es": "el vinagre",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Aceto balsamico",
-            "learned": false
-      },
-      {
-            "it": "il periodo",
-            "es": "el periodo",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "In questo periodo",
-            "learned": false
-      },
-      {
-            "it": "il ballo",
-            "es": "el baile",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "I balli sudamericani / Un corso di ballo",
-            "learned": false
-      },
-      {
-            "it": "la discoteca",
-            "es": "la discoteca",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Andare in discoteca / Ballare in discoteca",
-            "learned": false
-      },
-      {
-            "it": "la carota",
-            "es": "la zanahoria",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Insalata di carote",
-            "learned": false
-      },
-      {
-            "it": "gli spaghetti",
-            "es": "los espaguetis",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Spaghetti al pomodoro / Spaghetti alle vongole",
-            "learned": false
-      },
-      {
-            "it": "la coperta",
-            "es": "la manta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Avere bisogno di una coperta",
-            "learned": false
-      },
-      {
-            "it": "la carta igienica",
-            "es": "el papel higiénico",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "È finita la carta igienica",
-            "learned": false
-      },
-      {
-            "it": "il cuoco / la cuoca",
-            "es": "el cocinero / la cocinera",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Il cuoco del ristorante",
-            "learned": false
-      },
-      {
-            "it": "la camera",
-            "es": "la habitación / el cuarto",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Una camera singola / camera matrimoniale / camera libera",
-            "learned": false
-      },
-      {
-            "it": "la chiusura",
-            "es": "el cierre",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Chiusura settimanale il lunedì",
-            "learned": false
-      },
-      {
-            "it": "la metro",
-            "es": "el metro",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Prendere la metro / Vicino alla metro",
-            "learned": false
-      },
-      {
-            "it": "il petto di pollo",
-            "es": "la pechuga de pollo",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Petto di pollo alla griglia",
-            "learned": false
-      },
-      {
-            "it": "il ragazzo / la ragazza",
-            "es": "el novio / la novia (chico/a)",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Il mio ragazzo / La mia ragazza (مع أداة تعريف)",
-            "learned": false
-      },
-      {
-            "it": "gli spinaci",
-            "es": "las espinacas",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Spinaci saltati / Ravioli ricotta e spinaci",
-            "learned": false
-      },
-      {
-            "it": "la zucchina",
-            "es": "el calabacín",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Zucchine grigliate / Pasta con le zucchine",
-            "learned": false
-      },
-      {
-            "it": "il formaggio",
-            "es": "el queso",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un piatto di formaggi / Formaggio italiano",
-            "learned": false
-      },
-      {
-            "it": "l'accappatoio",
-            "es": "el albornoz / bata de baño",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Usare l'accappatoio in spa",
-            "learned": false
-      },
-      {
-            "it": "la serie tv",
-            "es": "la serie de televisión",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Guardare una serie tv",
-            "learned": false
-      },
-      {
-            "it": "l'ufficio",
-            "es": "la oficina",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Andare in ufficio / In ufficio",
-            "learned": false
-      },
-      {
-            "it": "la fantascienza",
-            "es": "la ciencia ficción",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Un film di fantascienza",
-            "learned": false
-      },
-      {
-            "it": "la frutta",
-            "es": "la fruta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Frutta fresca / Frutta di stagione",
-            "learned": false
-      },
-      {
-            "it": "il locale",
-            "es": "el local / restaurante",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un locale molto carino / Locale climatizzato",
-            "learned": false
-      },
-      {
-            "it": "il fumetto",
-            "es": "el cómic / tebeo",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Leggere un fumetto",
-            "learned": false
-      },
-      {
-            "it": "il mare",
-            "es": "el mar",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Andare al mare / Una casa sul mare",
-            "learned": false
-      },
-      {
-            "it": "la stanza",
-            "es": "la habitación / el cuarto",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Una stanza piccola / stanza libera",
-            "learned": false
-      },
-      {
-            "it": "l'amico / l'amica",
-            "es": "el amigo / la amiga",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Un caro amico / Uscire con gli amici",
-            "learned": false
-      },
-      {
-            "it": "la bicicletta",
-            "es": "la bicicleta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Andare in bicicletta (في جملة نستخدم in)",
-            "learned": false
-      },
-      {
-            "it": "lo strudel",
-            "es": "el strudel",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Strudel di mele (حلوى التفاح)",
-            "learned": false
-      },
-      {
-            "it": "il contorno",
-            "es": "la guarnición / acompañamiento",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Per contorno un'insalata / patate fritte",
-            "learned": false
-      },
-      {
-            "it": "lo specchio",
-            "es": "el espejo",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Guardarsi allo specchio",
-            "learned": false
-      },
-      {
-            "it": "la settimana",
-            "es": "la semana",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Una volta alla settimana / Questa settimana",
-            "learned": false
-      },
-      {
-            "it": "il figlio / la figlia",
-            "es": "el hijo / la hija",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Avere un figlio / Quanti figli hai?",
-            "learned": false
-      },
-      {
-            "it": "la verdura",
-            "es": "la verdura",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Verdure di stagione / Verdure alla griglia",
-            "learned": false
-      },
-      {
-            "it": "il lettino da sole",
-            "es": "la tumbona",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Un lettino da sole in piscina",
-            "learned": false
-      },
-      {
-            "it": "il panino",
-            "es": "el bocadillo / sándwich",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un panino al prosciutto / al formaggio",
-            "learned": false
-      },
-      {
-            "it": "il forno",
-            "es": "el horno",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Al forno (في الفرن)",
-            "learned": false
-      },
-      {
-            "it": "la passeggiata",
-            "es": "el paseo",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Fare una passeggiata al parco",
-            "learned": false
-      },
-      {
-            "it": "la scelta",
-            "es": "la elección / variedad",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Ampia scelta / Una buona scelta",
-            "learned": false
-      },
-      {
-            "it": "il balcone",
-            "es": "el balcón",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Una camera con balcone / Sul balcone",
-            "learned": false
-      },
-      {
-            "it": "le ciabatte",
-            "es": "las zapatillas / chanclas",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Ciabatte per la doccia / piscina",
-            "learned": false
-      },
-      {
-            "it": "il purè di patate",
-            "es": "el puré de patatas",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Pollo con purè di patate",
-            "learned": false
-      },
-      {
-            "it": "il commesso / la commessa",
-            "es": "el dependiente / la dependienta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Il commesso del negozio",
-            "learned": false
-      },
-      {
-            "it": "la festa",
-            "es": "la fiesta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Fare una festa / Una festa di compleanno",
-            "learned": false
-      },
-      {
-            "it": "le lasagne",
-            "es": "la lasaña",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Lasagne al forno",
-            "learned": false
-      },
-      {
-            "it": "i soldi",
-            "es": "el dinero",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Non avere soldi / Spendere soldi (تُستخدم جمع دائماً)",
-            "learned": false
-      },
-      {
-            "it": "l'acqua",
-            "es": "el agua",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Acqua naturale / Acqua frizzante / Acqua leggermente frizzante",
-            "learned": false
-      },
-      {
-            "it": "la fragola",
-            "es": "la fresa",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Fragole con panna / Gelato alla fragola",
-            "learned": false
-      },
-      {
-            "it": "il giornalista / la giornalista",
-            "es": "el / la periodista",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Un articolo scritto da un giornalista",
-            "learned": false
-      },
-      {
-            "it": "i tortellini",
-            "es": "los tortellini",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Tortellini in brodo / Tortellini alla panna",
-            "learned": false
-      },
-      {
-            "it": "il giardino",
-            "es": "el jardín",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Lavorare in giardino / Una casa con giardino",
-            "learned": false
-      },
-      {
-            "it": "il conto",
-            "es": "la cuenta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Il conto, per favore! / Pagare il conto",
-            "learned": false
-      },
-      {
-            "it": "la strada",
-            "es": "la calle / carretera",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "In strada / Parcheggio in strada",
-            "learned": false
-      },
-      {
-            "it": "il centro storico",
-            "es": "el casco antiguo / centro histórico",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "A due passi dal centro storico",
-            "learned": false
-      },
-      {
-            "it": "l'architetto",
-            "es": "el arquitecto",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Uno studio di architetti",
-            "learned": false
-      },
-      {
-            "it": "la tenda",
-            "es": "la cortina / tienda de campaña",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Aprire / Chiudere le tende",
-            "learned": false
-      },
-      {
-            "it": "il corso",
-            "es": "el curso",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Un corso di italiano / Seguire un corso",
-            "learned": false
-      },
-      {
-            "it": "la bistecca",
-            "es": "el filete / el bistec",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Una bistecca ben cotta",
-            "learned": false
-      },
-      {
-            "it": "il menù",
-            "es": "el menú / la carta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Guardare il menù / Un menù a prezzo fisso",
-            "learned": false
-      },
-      {
-            "it": "il fine settimana",
-            "es": "el fin de semana",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Nel fine settimana / Buon fine settimana!",
-            "learned": false
-      },
-      {
-            "it": "l'arte",
-            "es": "el arte",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Arte moderna / Un museo d'arte",
-            "learned": false
-      },
-      {
-            "it": "la presentazione",
-            "es": "la presentación",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Fare una presentazione",
-            "learned": false
-      },
-      {
-            "it": "il cantante lirico",
-            "es": "el cantante de ópera",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Ascoltare un cantante lirico",
-            "learned": false
-      },
-      {
-            "it": "la crema",
-            "es": "la crema",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Cornetto alla crema / Crema pasticcera",
-            "learned": false
-      },
-      {
-            "it": "il litro",
-            "es": "el litro",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un litro d'acqua / Mezzo litro",
-            "learned": false
-      },
-      {
-            "it": "l'escursione",
-            "es": "la excursión",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Fare un'escursione in montagna",
-            "learned": false
-      },
-      {
-            "it": "il calcio",
-            "es": "el fútbol",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Giocare a calcio / Guardare una partita di calcio",
-            "learned": false
-      },
-      {
-            "it": "il pollo",
-            "es": "el pollo",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Pollo arrosto / Petto di pollo",
-            "learned": false
-      },
-      {
-            "it": "il cornetto",
-            "es": "el cruasán",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Cornetto alla crema / alla marmellata / vuoto",
-            "learned": false
-      },
-      {
-            "it": "il vicino di casa",
-            "es": "el vecino",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Un buon vicino di casa",
-            "learned": false
-      },
-      {
-            "it": "il caffè",
-            "es": "el café",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un caffè espresso / Un caffè macchiato / Prendere un caffè",
-            "learned": false
-      },
-      {
-            "it": "l'insegnante",
-            "es": "el / la profesor(a)",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "L'insegnante di italiano",
-            "learned": false
-      },
-      {
-            "it": "il brodo",
-            "es": "el caldo",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Tortellini in brodo / Brodo caldo",
-            "learned": false
-      },
-      {
-            "it": "la cena",
-            "es": "la cena",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Invito a cena / A cena / Cenare",
-            "learned": false
-      },
-      {
-            "it": "l'indirizzo",
-            "es": "la dirección",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "Qual è il Suo indirizzo?",
-            "learned": false
-      },
-      {
-            "it": "la vongola",
-            "es": "la almeja",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Spaghetti alle vongole",
-            "learned": false
-      },
-      {
-            "it": "l'interruttore",
-            "es": "el interruptor",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "L'interruttore della luce",
-            "learned": false
-      },
-      {
-            "it": "la cicoria",
-            "es": "la achicoria",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Cicoria ripassata (خضار إيطالي)",
-            "learned": false
-      },
-      {
-            "it": "la bottiglia",
-            "es": "la botella",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Una bottiglia d'acqua / Mezza bottiglia",
-            "learned": false
-      },
-      {
-            "it": "l'estetista",
-            "es": "el / la esteticista",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Andare dall'estetista",
-            "learned": false
-      },
-      {
-            "it": "il tè",
-            "es": "el té",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un tè caldo / Tè freddo al limone",
-            "learned": false
-      },
-      {
-            "it": "il quadro",
-            "es": "el cuadro",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Un bel quadro sul muro",
-            "learned": false
-      },
-      {
-            "it": "l'armadio",
-            "es": "el armario",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Mettere i vestiti nell'armadio",
-            "learned": false
-      },
-      {
-            "it": "il gelato",
-            "es": "el helado",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un gelato alla fragola / al cioccolato",
-            "learned": false
-      },
-      {
-            "it": "il divano letto",
-            "es": "el sofá cama",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Dormire sul divano letto",
-            "learned": false
-      },
-      {
-            "it": "la finestra",
-            "es": "la ventana",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Aprire la finestra / Chiudere la finestra",
-            "learned": false
-      },
-      {
-            "it": "il ristorante",
-            "es": "el restaurante",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Prenotare un tavolo al ristorante",
-            "learned": false
-      },
-      {
-            "it": "la connessione",
-            "es": "la conexión",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Connessione Wi-Fi gratis",
-            "learned": false
-      },
-      {
-            "it": "la panna cotta",
-            "es": "la panna cotta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Panna cotta ai frutti di bosco",
-            "learned": false
-      },
-      {
-            "it": "il telefono",
-            "es": "el teléfono",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Il numero di telefono / Rispondere al telefono",
-            "learned": false
-      },
-      {
-            "it": "l'albergo",
-            "es": "el hotel",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Dormire in albergo / Prenotare un albergo",
-            "learned": false
-      },
-      {
-            "it": "la farmacia",
-            "es": "la farmacia",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Andare in farmacia / Il farmacista",
-            "learned": false
-      },
-      {
-            "it": "il soggiorno",
-            "es": "el salón / sala de estar",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Un soggiorno con divano letto",
+            "it": "ciao",
+            "es": "hola / adiós",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
             "it": "la signora",
             "es": "la señora",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "Buonasera, signora!",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "il fungo",
-            "es": "la seta / el champiñón",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Funghi (جمع) / Pizza ai funghi",
+            "it": "il professore / la professoressa",
+            "es": "el profesor / la profesora",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "la mattina",
-            "es": "la mañana",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "La mattina presto / Di mattina",
+            "it": "tu",
+            "es": "tú",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "il pepe",
-            "es": "la pimienta",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Pepe nero",
+            "it": "Lei",
+            "es": "usted",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "la zona",
-            "es": "la zona / el barrio",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "In una zona tranquilla / Una bella zona",
+            "it": "scusi",
+            "es": "disculpe (usted)",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "la forchetta",
-            "es": "el tenedor",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Mangiare con la forchetta",
+            "it": "come si chiama?",
+            "es": "¿cómo se llama (usted)?",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "la lampada",
-            "es": "la lámpara",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Accendere la lampada",
+            "it": "essere",
+            "es": "ser / estar",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "la canzone",
-            "es": "la canción",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Una bella canzone / Ascoltare una canzone",
+            "it": "e",
+            "es": "y",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "la carta",
-            "es": "la carta / el papel",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Giocare a carte (جمع)",
+            "it": "come ti chiami?",
+            "es": "¿cómo te llamas?",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "l'opera",
-            "es": "la ópera",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Andare all'opera / Un cantante lirico",
+            "it": "io",
+            "es": "yo",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "la segretaria",
-            "es": "la secretaria",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Chiedere alla segretaria",
+            "it": "anch'io",
+            "es": "yo también",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "il latte",
-            "es": "la leche",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Latte caldo / Un bicchiere di latte",
+            "it": "piacere",
+            "es": "mucho gusto",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "il problema",
-            "es": "el problema",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "C'è un problema! / Nessun problema (مذكر رغم انتهائه بـ a)",
+            "it": "sì",
+            "es": "sí",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "il tempo libero",
-            "es": "el tiempo libre",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Nel tempo libero / Che cosa fai nel tempo libero?",
+            "it": "il signor",
+            "es": "el señor",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "la frittata",
-            "es": "la tortilla (de huevo)",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Una frittata di zucchine",
+            "it": "chiamarsi",
+            "es": "llamarse",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "il dolce",
-            "es": "el postre / el dulce",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Prendere un dolce / Come dolce vorrei...",
+            "it": "fare conoscenza",
+            "es": "conocerse",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "l'anno",
-            "es": "el año",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Quanti anni hai? / L'anno prossimo",
+            "it": "l'alfabeto",
+            "es": "el alfabeto",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
-            "it": "lo studio legale",
-            "es": "el bufete de abogados",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Un avvocato in uno studio legale",
-            "learned": false
-      },
-      {
-            "it": "il nome",
-            "es": "el nombre",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "Qual è il tuo nome? / Nome e cognome",
-            "learned": false
-      },
-      {
-            "it": "il cognome",
-            "es": "el apellido",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "Come si scrive il cognome?",
-            "learned": false
-      },
-      {
-            "it": "il pane",
-            "es": "el pan",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Un pezzo di pane / Pane fresco",
-            "learned": false
-      },
-      {
-            "it": "il pomeriggio",
-            "es": "la tarde",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Nel pomeriggio / Buon pomeriggio",
-            "learned": false
-      },
-      {
-            "it": "l'avvocato",
-            "es": "el abogado",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Lavorare in uno studio legale",
-            "learned": false
-      },
-      {
-            "it": "il tavolo",
-            "es": "la mesa",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Prenotare un tavolo / Un tavolo per due / Tavolo riservato",
-            "learned": false
-      },
-      {
-            "it": "il comodino",
-            "es": "la mesilla de noche",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Una lampada sul comodino",
-            "learned": false
-      },
-      {
-            "it": "la sauna",
-            "es": "la sauna",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 5)",
-            "ex": "Fare la sauna",
-            "learned": false
-      },
-      {
-            "it": "il teatro",
-            "es": "el teatro",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Andare a teatro",
-            "learned": false
-      },
-      {
-            "it": "il medico ortopedico",
-            "es": "el médico ortopédico",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Andare dal medico ortopedico",
-            "learned": false
-      },
-      {
-            "it": "la chitarra",
-            "es": "la guitarra",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Suonare la chitarra",
-            "learned": false
-      },
-      {
-            "it": "lo studio fotografico",
-            "es": "el estudio fotográfico",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Fare delle foto in studio fotografico",
-            "learned": false
-      },
-      {
-            "it": "il traduttore / la traduttrice",
-            "es": "el traductor / la traductora",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Fare il traduttore",
-            "learned": false
-      },
-      {
-            "it": "il prosciutto",
-            "es": "el jamón",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Prosciutto crudo / Prosciutto cotto / Panino al prosciutto",
-            "learned": false
-      },
-      {
-            "it": "il risotto",
-            "es": "el risotto (arroz cremoso)",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 3)",
-            "ex": "Risotto ai funghi",
-            "learned": false
-      },
-      {
-            "it": "la mezzanotte",
-            "es": "la medianoche",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "A mezzanotte",
+            "it": "la lettera",
+            "es": "la letra / la carta",
+            "cat": "Lezione 1",
             "learned": false
       },
       {
             "it": "lo straniero / la straniera",
             "es": "el extranjero / la extranjera",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 1)",
-            "ex": "Una lingua straniera / Studenti stranieri",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "come si scrive?",
+            "es": "¿cómo se escribe?",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "il nome",
+            "es": "el nombre",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "il cognome",
+            "es": "el apellido",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "di dov'è?",
+            "es": "¿de dónde es (usted)?",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "di dove sei?",
+            "es": "¿de dónde eres?",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "l'italiano / l'italiana",
+            "es": "el italiano / la italiana",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "l'inglese",
+            "es": "el inglés / la inglesa",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "no",
+            "es": "no",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "l'irlandese",
+            "es": "el irlandés / la irlandesa",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "essere di...",
+            "es": "ser de...",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "il tedesco / la tedesca",
+            "es": "el alemán / la alemana",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "l'austriaco / l'austriaca",
+            "es": "el austríaco / la austríaca",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "lo svizzero / la svizzera",
+            "es": "el suizo / la suiza",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "lo spagnolo / la spagnola",
+            "es": "el español / la española",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "il portoghese / la portoghese",
+            "es": "el portugués / la portuguesa",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "il francese / la francese",
+            "es": "el francés / la francesa",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "il numero",
+            "es": "el número",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "il segreto",
+            "es": "el secreto",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "qual è il Suo numero di telefono?",
+            "es": "¿cuál es su número de teléfono?",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "qual è il Suo indirizzo?",
+            "es": "¿cuál es su dirección?",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "perfetto",
+            "es": "perfecto",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "come, scusi?",
+            "es": "¿cómo, disculpe?",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "qual è il tuo numero di telefono?",
+            "es": "¿cuál es tu número de teléfono?",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "come, scusa?",
+            "es": "¿cómo, perdona?",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "che numero è?",
+            "es": "¿qué número es?",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "il primo",
+            "es": "el primero",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "l'incontro",
+            "es": "el encuentro",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "arrivederci",
+            "es": "adiós / hasta luego",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "alla prossima (volta)!",
+            "es": "¡hasta la próxima!",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "arrivederLa",
+            "es": "adiós (formal)",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "a domani!",
+            "es": "¡hasta mañana!",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "a presto!",
+            "es": "¡hasta pronto!",
+            "cat": "Lezione 1",
+            "learned": false
+      },
+      {
+            "it": "la famiglia",
+            "es": "la familia",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "quanti anni ha?",
+            "es": "¿cuántos años tiene (usted)?",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "il figlio / la figlia",
+            "es": "el hijo / la hija",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "il gioco",
+            "es": "el juego",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "indovinare",
+            "es": "adivinar",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "quanti anni hai?",
+            "es": "¿cuántos años tienes?",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "di più",
+            "es": "más",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "di meno",
+            "es": "menos",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "come va?",
+            "es": "¿cómo va? / ¿qué tal?",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "come sta?",
+            "es": "¿cómo está (usted)?",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "bene",
+            "es": "bien",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "grazie",
+            "es": "gracias",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "come stai?",
+            "es": "¿cómo estás?",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "oggi",
+            "es": "hoy",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "stare",
+            "es": "estar",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "proprio",
+            "es": "realmente / justo",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "male",
+            "es": "mal",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "mi dispiace",
+            "es": "lo siento",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "benissimo",
+            "es": "muy bien",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "non c'è male",
+            "es": "no está mal",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "presentare",
+            "es": "presentar",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "molto lieto",
+            "es": "mucho gusto",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "questo",
+            "es": "este / esto",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "parlare",
+            "es": "hablar",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "molto bene",
+            "es": "muy bien",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "l'amico / l'amica",
+            "es": "el amigo / la amiga",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "invece",
+            "es": "en cambio",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "chi è?",
+            "es": "¿quién es?",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "che lingue parli?",
+            "es": "¿qué idiomas hablas?",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "il greco / la greca",
+            "es": "el griego / la griega",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "l'olandese",
+            "es": "el neerlandés / holandés",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "il russo / la russa",
+            "es": "el ruso / la rusa",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "lo svedese / la svedese",
+            "es": "el sueco / la sueca",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "la presentazione",
+            "es": "la presentación",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "la festa",
+            "es": "la fiesta",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "la libreria",
+            "es": "la librería",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "incontrare",
+            "es": "encontrar / conocer",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "il vicino di casa / la vicina",
+            "es": "el vecino / la vecina",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "la persona",
+            "es": "la persona",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "che lavoro fa?",
+            "es": "¿a qué se dedica (usted)?",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "l'avvocato",
+            "es": "el abogado / la abogada",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "lo studio legale",
+            "es": "el bufete de abogados",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "l'estetista",
+            "es": "el / la esteticista",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "l'architetto",
+            "es": "el arquitecto / la arquitecta",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "il medico ortopedico",
+            "es": "el médico traumatólogo / ortopedista",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "seguire",
+            "es": "seguir",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "il messaggio",
+            "es": "el mensaje",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
             "it": "il collegamento",
             "es": "la conexión / el enlace",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 2)",
-            "ex": "Un collegamento diretto / In collegamento con...",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "la spesa",
-            "es": "la compra",
-            "cat": "كلمات",
-            "sub": "كلمة (Lezione 4)",
-            "ex": "Fare la spesa al supermercato",
+            "it": "fare",
+            "es": "hacer",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Buongiorno / Buonasera",
-            "es": "Buenos días / Buenas tardes-noches",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 1)",
-            "ex": "تُستخدم للتحية الرسمية وغير الرسمية",
+            "it": "il fotografo / la fotografa",
+            "es": "el fotógrafo / la fotógrafa",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Come si chiama? / Come ti chiami?",
-            "es": "¿Cómo se llama? / ¿Cómo te llamas?",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 1)",
-            "ex": "الأولى رسمية (Lei) والتانية ودودة (tu)",
+            "it": "qui",
+            "es": "aquí",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Piacere / Molto lieto",
-            "es": "Mucho gusto / Encantado",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 1-2)",
-            "ex": "تُقال عند التعارف لأول مرة",
+            "it": "che cosa fate di bello?",
+            "es": "¿qué hacen de bueno?",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Di dov'è? / Di dove sei?",
-            "es": "¿De dónde es? / ¿De dónde eres?",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 1)",
-            "ex": "للإجابة: Sono di... / Sono italiano",
+            "it": "studiare",
+            "es": "estudiar",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Come si scrive?",
-            "es": "¿Cómo se escribe?",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 1)",
-            "ex": "للسؤال عن تهجئة كلمة أو اسم",
+            "it": "lavorare",
+            "es": "trabajar",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Qual è il Suo numero di telefono?",
-            "es": "¿Cuál es su número de teléfono?",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 1)",
-            "ex": "Qual è تُكتب بدون apostrofo",
+            "it": "la scuola di lingue",
+            "es": "la escuela de idiomas",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Arrivederci / ArrivederLa",
-            "es": "Hasta luego / Adiós",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 1)",
-            "ex": "ArrivederLa صيغة رسمية",
+            "it": "l'insegnante",
+            "es": "el / la profesor(a)",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "A presto! / A domani! / Alla prossima!",
-            "es": "¡Hasta pronto! / ¡Hasta mañana! / ¡Hasta la próxima!",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 1)",
-            "ex": "تحيات وداع غير رسمية",
+            "it": "il direttore / la direttrice",
+            "es": "el director / la directora",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Quanti anni ha? / Quanti anni hai?",
-            "es": "¿Cuántos años tiene? / ¿Cuántos años tienes?",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 2)",
-            "ex": "للإجابة: Ho ... anni",
+            "it": "che lavoro fai?",
+            "es": "¿a qué te dedicas?",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Come va? / Come sta? / Come stai?",
-            "es": "¿Qué tal? / ¿Cómo está? / ¿Cómo estás?",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 2)",
-            "ex": "Bene, grazie / Benissimo / Non c'è male / Male",
+            "it": "l'impiegato / l'impiegata",
+            "es": "el empleado / la empleada",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Mi dispiace",
-            "es": "Lo siento",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 2)",
-            "ex": "تُقال للتعاطف أو الاعتذار البسيط",
+            "it": "l'agenzia pubblicitaria",
+            "es": "la agencia de publicidad",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Che lavoro fa? / Che lavoro fai?",
-            "es": "¿A qué se dedica? / ¿En qué trabajas?",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 2)",
-            "ex": "Faccio il medico / Sono studente",
+            "it": "dove lavori?",
+            "es": "¿dónde trabajas?",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Avere bisogno di...",
-            "es": "Necesitar...",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 2)",
-            "ex": "Ho bisogno di una camera / di aiuto",
+            "it": "lo studio fotografico",
+            "es": "el estudio fotográfico",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Buon appetito!",
-            "es": "¡Buen provecho!",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 3)",
-            "ex": "تُقال قبل الأكل",
+            "it": "l'ufficio",
+            "es": "la oficina",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Prezzo fisso",
-            "es": "Precio fijo / Menú del día",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 3)",
-            "ex": "قائمة طعام بسعر محدد",
+            "it": "l'agenzia",
+            "es": "la agencia",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Per favore / Per cortesia",
-            "es": "Por favor",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 3)",
-            "ex": "Dica! / Mi dica! (تحت أمرك)",
+            "it": "lo studio",
+            "es": "el estudio / despacho",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Un po' di...",
-            "es": "Un poco de...",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 3)",
-            "ex": "Un po' di pane / Un po' di sale",
+            "it": "la scuola",
+            "es": "la escuela",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "D'accordo / Va bene",
-            "es": "De acuerdo / Vale",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 3)",
-            "ex": "للموافقة على اقتراح أو طلب",
+            "it": "il posto di lavoro",
+            "es": "el lugar de trabajo",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "È possibile prenotare un tavolo?",
-            "es": "¿Es posible reservar una mesa?",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 3)",
-            "ex": "A che nome? (باسم مين؟)",
+            "it": "la fabbrica",
+            "es": "la fábrica",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Che cosa fai nel tempo libero?",
-            "es": "¿Qué haces en tu tiempo libre?",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 4)",
-            "ex": "Di solito / Quasi sempre / Qualche volta / Spesso / Non... mai",
+            "it": "il supermercato",
+            "es": "el supermercado",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Mi piace / Ti piace / Ti piacciono",
-            "es": "Me gusta / Te gusta / Te gustan",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 4)",
-            "ex": "Anche a me (وأنا كمان) / Neanche a me (ولا أنا)",
+            "it": "il ristorante",
+            "es": "el restaurante",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Che ora è? / Che ore sono?",
-            "es": "¿Qué hora es?",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 4)",
-            "ex": "È l'una / Sono le due e mezza / e un quarto / meno un quarto",
+            "it": "la farmacia",
+            "es": "la farmacia",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "A due passi",
-            "es": "A dos pasos (muy cerca)",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 5)",
-            "ex": "A due passi dal centro storico",
+            "it": "il giornalista / la giornalista",
+            "es": "el / la periodista",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Ha bisogno di qualcosa?",
-            "es": "¿Necesita algo?",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 5)",
-            "ex": "تُقال في الفنادق أو المحلات",
+            "it": "il farmacista / la farmacista",
+            "es": "el / la farmacéutico(a)",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Cancellazione gratuita",
-            "es": "Cancelación gratuita",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 5)",
-            "ex": "تُستخدم في حجوزات الفنادق",
+            "it": "il commesso / la commessa",
+            "es": "el dependiente / la dependienta",
+            "cat": "Lezione 2",
             "learned": false
       },
       {
-            "it": "Grazie mille / Di niente",
-            "es": "Muchas gracias / De nada",
-            "cat": "تعبيرات وأسئلة",
-            "sub": "تعبير (Lezione 5)",
-            "ex": "للشكر والرد عليه",
+            "it": "l'infermiere / l'infermiera",
+            "es": "el enfermero / la enfermera",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "l'operaio / l'operaia",
+            "es": "el obrero / la obrera",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "il cuoco / la cuoca",
+            "es": "el cocinero / la cocinera",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "per conoscerci meglio",
+            "es": "para conocernos mejor",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "dove abiti?",
+            "es": "¿dónde vives?",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "l'ospedale",
+            "es": "el hospital",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "avere",
+            "es": "tener",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "lo zio / la zia",
+            "es": "el tío / la tía",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "il cantante lirico",
+            "es": "el cantante de ópera",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "la segretaria / il segretario",
+            "es": "la secretaria / el secretario",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "cercare",
+            "es": "buscar",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "la camera",
+            "es": "la habitación",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "in cambio di...",
+            "es": "a cambio de...",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "la conversazione",
+            "es": "la conversación",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "strano",
+            "es": "extraño / raro",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "forse",
+            "es": "quizás / tal vez",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "ma",
+            "es": "pero",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "non",
+            "es": "no",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "i soldi",
+            "es": "el dinero",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "piccolo",
+            "es": "pequeño",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "la stanza",
+            "es": "el cuarto / la habitación",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "libero",
+            "es": "libre",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "mio",
+            "es": "mío / mi",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "avere bisogno di...",
+            "es": "necesitar...",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "inviare",
+            "es": "enviar",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "l'anno",
+            "es": "el año",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "la zona",
+            "es": "la zona",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "il traduttore / la traduttrice",
+            "es": "el traductor / la traductora",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "il turco / la turca",
+            "es": "el turco / la turca",
+            "cat": "Lezione 2",
+            "learned": false
+      },
+      {
+            "it": "buon appetito",
+            "es": "¡buen provecho!",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "prendere",
+            "es": "tomar / coger",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "ecco",
+            "es": "aquí está / aquí tienes",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "accomodarsi",
+            "es": "ponerse cómodo / sentarse",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il menù",
+            "es": "el menú / la carta",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "volere",
+            "es": "querer",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il dolce",
+            "es": "el postre / el dulce",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "quali piatti conosci?",
+            "es": "¿qué platos conoces?",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "l'antipasto",
+            "es": "el entrante / aperitivo",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la bruschetta",
+            "es": "la bruschetta (pan tostado)",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il prosciutto",
+            "es": "el jamón",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il formaggio",
+            "es": "el queso",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il primo piatto",
+            "es": "el primer plato",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "gli spaghetti",
+            "es": "los espaguetis",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il pomodoro",
+            "es": "el tomate",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la vongola",
+            "es": "la almeja",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "le lasagne",
+            "es": "la lasaña",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il forno",
+            "es": "el horno",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il risotto",
+            "es": "el risotto",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il fungo",
+            "es": "el champiñón / la seta",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il secondo piatto",
+            "es": "el segundo plato",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la carne",
+            "es": "la carne",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la bistecca",
+            "es": "el filete / bistec",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il pollo",
+            "es": "el pollo",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "l'arrosto",
+            "es": "el asado",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la cotoletta",
+            "es": "la chuleta / milanesa",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "alla milanese",
+            "es": "a la milanesa",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il pesce",
+            "es": "el pescado",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la frittura",
+            "es": "la fritura",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il gambero",
+            "es": "la gamba / el camarón",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il contorno",
+            "es": "la guarnición",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "l'insalata",
+            "es": "la ensalada",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la patata",
+            "es": "la patata / papa",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "fritto",
+            "es": "frito",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la verdura",
+            "es": "la verdura",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la stagione",
+            "es": "la estación / temporada",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il tiramisù",
+            "es": "el tiramisú",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il gelato",
+            "es": "el helado",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la panna cotta",
+            "es": "la panna cotta",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il prezzo fisso",
+            "es": "el precio fijo",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la cicoria",
+            "es": "la achicoria",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "rosso",
+            "es": "rojo",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "minerale",
+            "es": "mineral",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "oppure",
+            "es": "o / o bien",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "per",
+            "es": "para / por",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "preferire",
+            "es": "preferir",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "che cosa avete oggi?",
+            "es": "¿qué tienen hoy?",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "qualcos'altro",
+            "es": "algo más",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "va bene",
+            "es": "está bien / vale",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "allora",
+            "es": "entonces",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "anche",
+            "es": "también",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il vino",
+            "es": "el vino",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "l'acqua",
+            "es": "el agua",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "bello",
+            "es": "bonito / hermoso",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la bottiglia",
+            "es": "la botella",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "naturale",
+            "es": "sin gas / natural",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "frizzante",
+            "es": "con gas",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "leggermente",
+            "es": "ligeramente",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il litro",
+            "es": "el litro",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "i tortellini",
+            "es": "los tortellini",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la fragola",
+            "es": "la fresa",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "gli spinaci",
+            "es": "las espinacas",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il caffè",
+            "es": "el café",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il tè",
+            "es": "el té",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la macedonia",
+            "es": "la macedonia (ensalada de frutas)",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la pasta",
+            "es": "la pasta",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il riso",
+            "es": "el arroz",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la frutta",
+            "es": "la fruta",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "lo strudel",
+            "es": "el strudel",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il peperone",
+            "es": "el pimiento",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "che cosa manca sul tavolo?",
+            "es": "¿qué falta en la mesa?",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il coltello",
+            "es": "el cuchillo",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il cucchiaio",
+            "es": "la cuchara",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il cucchiaino",
+            "es": "la cucharita",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la forchetta",
+            "es": "el tenedor",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il pane",
+            "es": "el pan",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "l'olio",
+            "es": "el aceite",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "l'aceto",
+            "es": "el vinagre",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il tovagliolo",
+            "es": "la servilleta",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il bicchiere",
+            "es": "el vaso / la copa",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il sale",
+            "es": "la sal",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il pepe",
+            "es": "la pimienta",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la birra",
+            "es": "la cerveza",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il conto",
+            "es": "la cuenta",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "per favore",
+            "es": "por favor",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "per cortesia",
+            "es": "por favor (cortés)",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "dica",
+            "es": "diga (usted)",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "desiderare",
+            "es": "desear",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "ancora",
+            "es": "todavía / aún / más",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "mezzo",
+            "es": "medio",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "certo",
+            "es": "claro / por supuesto",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "molto buono",
+            "es": "muy bueno",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "un momento",
+            "es": "un momento",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "magari",
+            "es": "¡ojalá! / quizá",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "d'accordo",
+            "es": "de acuerdo",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "ancora qualcosa",
+            "es": "algo más",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "un po' di...",
+            "es": "un poco de...",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "in che locale mangiano?",
+            "es": "¿en qué local comen?",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la cucina di mare",
+            "es": "la cocina de mar",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "amare",
+            "es": "amar / encantar",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "i piatti tipici regionali",
+            "es": "los platos típicos regionales",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "fare una festa",
+            "es": "hacer una fiesta",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "circa",
+            "es": "aproximadamente",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la cucina vegetariana",
+            "es": "la cocina vegetariana",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "i piatti bio",
+            "es": "los platos ecológicos",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "gli ingredienti km0",
+            "es": "los ingredientes de km 0",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "aperto",
+            "es": "abierto",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la cena",
+            "es": "la cena",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "chiuso",
+            "es": "cerrado",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il lunedì",
+            "es": "el lunes",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "grande",
+            "es": "grande",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la scelta",
+            "es": "la elección / opción",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la sala banchetti",
+            "es": "el salón de banquetes",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "fino a...",
+            "es": "hasta...",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la veranda",
+            "es": "el porche / la terraza",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "all'aperto",
+            "es": "al aire libre",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "pugliese",
+            "es": "de Apulia (Puglia)",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "siciliana",
+            "es": "siciliana",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la pasta fatta in casa",
+            "es": "la pasta casera",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "gradito",
+            "es": "agradecido / recomendable",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la prenotazione",
+            "es": "la reserva",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il servizio",
+            "es": "el servicio",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il mezzogiorno",
+            "es": "el mediodía",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il giorno",
+            "es": "el día",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la chiusura",
+            "es": "el cierre",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il martedì",
+            "es": "el martes",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la specialità",
+            "es": "la especialidad",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il locale",
+            "es": "el local",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "climatizzato",
+            "es": "climatizado",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la domenica",
+            "es": "el domingo",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il sabato",
+            "es": "el sábado",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "l'invito a cena",
+            "es": "la invitación a cenar",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la carota",
+            "es": "la zanahoria",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la frittata",
+            "es": "la tortilla",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la zucchina",
+            "es": "el calabacín",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la melanzana",
+            "es": "la berenjena",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "alla parmigiana",
+            "es": "a la parmesana",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il minestrone",
+            "es": "la sopa de verduras (minestrone)",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la mozzarella",
+            "es": "la mozzarella",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la pera",
+            "es": "la pera",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "cotto",
+            "es": "cocido",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il petto di pollo",
+            "es": "la pechuga de pollo",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il purè di patate",
+            "es": "el puré de patatas",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il brodo",
+            "es": "el caldo",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il tempo",
+            "es": "el tiempo",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "cucinare",
+            "es": "cocinar",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "alla fine",
+            "es": "al final",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "è possibile prenotare un tavolo?",
+            "es": "¿es posible reservar una mesa?",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "a che nome?",
+            "es": "¿a nombre de quién?",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il tavolo riservato",
+            "es": "la mesa reservada",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il cappuccino",
+            "es": "el capuchino",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il cornetto",
+            "es": "el cruasán",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il panino",
+            "es": "el bocadillo / sándwich",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il latte",
+            "es": "la leche",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "l'aperitivo",
+            "es": "el aperitivo",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il toast",
+            "es": "la tostada",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il tramezzino",
+            "es": "el sándwich triangular",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la spremuta",
+            "es": "el zumo recién exprimido",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "bere",
+            "es": "beber",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "mangiare",
+            "es": "comer",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "salato",
+            "es": "salado",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la crema",
+            "es": "la crema",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la marmellata",
+            "es": "la mermelada",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il bar",
+            "es": "el bar / la cafetería",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la mattina",
+            "es": "la mañana",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il pomeriggio",
+            "es": "la tarde",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la sera",
+            "es": "la noche / tarde",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "macchiato",
+            "es": "cortado (café)",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "vegano",
+            "es": "vegano",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "ordinare",
+            "es": "pedir / ordenar",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "le paste",
+            "es": "la bollería / los pastelitos",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "la pizza",
+            "es": "la pizza",
+            "cat": "Lezione 3",
+            "learned": false
+      },
+      {
+            "it": "il tempo libero",
+            "es": "el tiempo libre",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "l'attività",
+            "es": "la actividad",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "giocare",
+            "es": "jugar",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "leggere",
+            "es": "leer",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "fare yoga",
+            "es": "hacer yoga",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "ballare",
+            "es": "bailar",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "andare in bicicletta",
+            "es": "ir en bicicleta",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il tennis",
+            "es": "el tenis",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "correre",
+            "es": "correr",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "dipingere",
+            "es": "pintar",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "l'escursione",
+            "es": "la excursión",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "guardare",
+            "es": "mirar / ver",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "chattare",
+            "es": "chatear",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "usare",
+            "es": "usar",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "di solito",
+            "es": "normalmente / de costumbre",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "lo sport",
+            "es": "el deporte",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "che cosa fai nel tempo libero?",
+            "es": "¿qué haces en tu tiempo libre?",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "che sport fai?",
+            "es": "¿qué deporte haces?",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il calcio",
+            "es": "el fútbol",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "quasi sempre",
+            "es": "casi siempre",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "a casa",
+            "es": "en casa",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "bravo",
+            "es": "bueno / hábil",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "come te",
+            "es": "como tú",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "ma come?",
+            "es": "¿pero cómo?",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "andare",
+            "es": "ir",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "andare al cinema",
+            "es": "ir al cine",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "lavorare in giardino",
+            "es": "trabajar en el jardín",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "fare la spesa",
+            "es": "hacer la compra",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "ascoltare la musica",
+            "es": "escuchar música",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "fare una passeggiata",
+            "es": "dar un paseo",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il gioco da tavolo",
+            "es": "el juego de mesa",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "imparare",
+            "es": "aprender",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "nuovo",
+            "es": "nuevo",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "giocare a carte",
+            "es": "jugar a las cartas",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "guardare le notizie",
+            "es": "ver las noticias",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "fare shopping",
+            "es": "ir de compras",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "suonare",
+            "es": "tocar (un instrumento)",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "lo strumento",
+            "es": "el instrumento",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il fine settimana",
+            "es": "el fin de semana",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "uscire",
+            "es": "salir",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "la settimana",
+            "es": "la semana",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il mercoledì",
+            "es": "el miércoles",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il giovedì",
+            "es": "el jueves",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il venerdì",
+            "es": "el viernes",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il mio ragazzo",
+            "es": "mi novio",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "la discoteca",
+            "es": "la discoteca",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "qualche volta",
+            "es": "a veces / alguna vez",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "spesso",
+            "es": "a menudo",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "non... mai",
+            "es": "no... nunca",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "sempre",
+            "es": "siempre",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "fare sport",
+            "es": "hacer deporte",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "mangiare fuori",
+            "es": "comer fuera",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "andare a teatro",
+            "es": "ir al teatro",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "giusto",
+            "es": "correcto / justo",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "sbagliato",
+            "es": "equivocado / incorrecto",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il brasiliano / la brasiliana",
+            "es": "el brasileño / la brasileña",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "l'economia",
+            "es": "la economía",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "interessante",
+            "es": "interesante",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "la piscina",
+            "es": "la piscina",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il basso (strumento)",
+            "es": "el bajo (instrumento)",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il pianoforte",
+            "es": "el piano",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "la lingua italiana",
+            "es": "la lengua italiana",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "visitare",
+            "es": "visitar",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "perché",
+            "es": "por qué / porque",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "l'albergo",
+            "es": "el hotel",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "mi piace",
+            "es": "me gusta",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "viaggiare",
+            "es": "viajar",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "la canzone",
+            "es": "la canción",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "anche a me",
+            "es": "a mí también",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "l'argentino / l'argentina",
+            "es": "el argentino / la argentina",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "da due anni",
+            "es": "desde hace dos años",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "tutto",
+            "es": "todo",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il mare",
+            "es": "el mar",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "anche io",
+            "es": "yo también",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il corso",
+            "es": "el curso",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "domani",
+            "es": "mañana",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "tantissimo",
+            "es": "muchísimo",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "soprattutto",
+            "es": "sobre todo",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il ballo",
+            "es": "el baile",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "sudamericano",
+            "es": "sudamericano",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "l'opera",
+            "es": "la ópera",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "oddio!",
+            "es": "¡Dios mío!",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "odiare",
+            "es": "odiar",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "veramente",
+            "es": "verdaderamente / de verdad",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "a me",
+            "es": "a mí",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "ti piace...?",
+            "es": "¿te gusta...?",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "ti piacciono...?",
+            "es": "¿te gustan...?",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "la musica rock",
+            "es": "la música rock",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il fumetto",
+            "es": "el cómic / tebeo",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "la musica classica",
+            "es": "la música clásica",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "la fantascienza",
+            "es": "la ciencia ficción",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "l'arte",
+            "es": "el arte",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "moderno",
+            "es": "moderno",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "la serie tv",
+            "es": "la serie de televisión",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "stare sui social",
+            "es": "estar en las redes sociales",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "neanche a me",
+            "es": "a mí tampoco",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "che giorno è oggi?",
+            "es": "¿qué día es hoy?",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "il tango",
+            "es": "el tango",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "la chitarra",
+            "es": "la guitarra",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "che ora è?",
+            "es": "¿qué hora es?",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "che ore sono?",
+            "es": "¿qué hora es?",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "è l'una",
+            "es": "es la una",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "sono le... e trenta / e mezza",
+            "es": "son las... y media",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "sono le... meno un quarto / meno venti",
+            "es": "son las... menos cuarto / menos veinte",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "sono le... e un quarto / e quindici",
+            "es": "son las... y cuarto",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "la mezzanotte",
+            "es": "la medianoche",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "adesso",
+            "es": "ahora",
+            "cat": "Lezione 4",
+            "learned": false
+      },
+      {
+            "it": "in albergo",
+            "es": "en el hotel",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la sistemazione",
+            "es": "el alojamiento",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "ideale",
+            "es": "ideal",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "l'appartamento",
+            "es": "el apartamento / piso",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "a due passi",
+            "es": "a dos pasos",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il centro storico",
+            "es": "el centro histórico",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "spazioso",
+            "es": "espacioso",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la cucina",
+            "es": "la cocina",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "attrezzato",
+            "es": "equipado",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il soggiorno",
+            "es": "el salón / sala de estar",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il divano letto",
+            "es": "el sofá cama",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la camera matrimoniale",
+            "es": "la habitación de matrimonio",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la camera singola",
+            "es": "la habitación individual",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il bagno",
+            "es": "el baño",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la doccia",
+            "es": "la ducha",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il parcheggio",
+            "es": "el aparcamiento / parking",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la strada",
+            "es": "la calle",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "gratis",
+            "es": "gratis",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "a notte",
+            "es": "por noche",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il letto matrimoniale",
+            "es": "la cama de matrimonio",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il balcone",
+            "es": "el balcón",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la vista",
+            "es": "la vista",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "condiviso",
+            "es": "compartido",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il padrone di casa",
+            "es": "el propietario / casero",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "ricco",
+            "es": "rico / abundante",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la colazione",
+            "es": "el desayuno",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la connessione",
+            "es": "la conexión",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il pagamento",
+            "es": "el pago",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il metro / la metropolitana",
+            "es": "el metro",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la camera doppia o tripla",
+            "es": "la habitación doble o triple",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la cucina toscana",
+            "es": "la cocina toscana",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "internazionale",
+            "es": "internacional",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il lettino da sole",
+            "es": "la tumbona",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il prezzo",
+            "es": "el precio",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la cancellazione gratuita",
+            "es": "la cancelación gratuita",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il giardino",
+            "es": "el jardín",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "caro",
+            "es": "caro",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "collegato",
+            "es": "conectado / comunicado",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "tranquillo",
+            "es": "tranquilo",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "potere",
+            "es": "poder",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "vivere",
+            "es": "vivir",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il cibo biologico",
+            "es": "la comida ecológica",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "senti",
+            "es": "oye / mira",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "prossimo",
+            "es": "próximo",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "restare",
+            "es": "quedarse",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "a fine mese",
+            "es": "a fin de mes",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "le terme",
+            "es": "las termas / el balneario",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "passare",
+            "es": "pasar",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "l'agriturismo",
+            "es": "el agroturismo",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "senza",
+            "es": "sin",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "ma dai!",
+            "es": "¡no me digas! / ¡venga ya!",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "costare",
+            "es": "costar",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "ottimo",
+            "es": "excelente / óptimo",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la recensione",
+            "es": "la reseña",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "quello",
+            "es": "aquel / ese",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il posto",
+            "es": "el lugar / sitio",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "c'è",
+            "es": "hay (singular)",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "a chilometro zero",
+            "es": "de kilómetro cero",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "venire",
+            "es": "venir",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "quasi quasi",
+            "es": "casi que / igual",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il compleanno",
+            "es": "el cumpleaños",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "dovere",
+            "es": "deber / tener que",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "partire",
+            "es": "salir / partir",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "ci sono",
+            "es": "hay (plural)",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "prenotare",
+            "es": "reservar",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il periodo",
+            "es": "el periodo",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "che cosa c'è?",
+            "es": "¿qué pasa? / ¿qué hay?",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "l'interruttore",
+            "es": "el interruptor",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il telecomando",
+            "es": "el mando a distancia",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la tenda",
+            "es": "la cortina",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la finestra",
+            "es": "la ventana",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il quadro",
+            "es": "el cuadro",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il condizionatore",
+            "es": "el aire acondicionado",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "lo specchio",
+            "es": "el espejo",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il telefono",
+            "es": "el teléfono",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la valigia",
+            "es": "la maleta",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il termosifone",
+            "es": "el radiador",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il comodino",
+            "es": "la mesita de noche",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la lampada",
+            "es": "la lámpara",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il cuscino",
+            "es": "la almohada / el cojín",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la coperta",
+            "es": "la manta",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "l'armadio",
+            "es": "el armario",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la sedia",
+            "es": "la silla",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "ha bisogno di qualcosa?",
+            "es": "¿necesita algo (usted)?",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "l'accappatoio",
+            "es": "el albornoz / la bata",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "l'asciugamano",
+            "es": "la toalla",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "le ciabatte",
+            "es": "las zapatillas / chanclas",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il costume da bagno",
+            "es": "el bañador / traje de baño",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "arrivare",
+            "es": "llegar",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "subito",
+            "es": "en seguida / inmediatamente",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la sauna",
+            "es": "la sauna",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "però",
+            "es": "pero",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "entrare",
+            "es": "entrar",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "purtroppo",
+            "es": "lamentablemente / por desgracia",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "in vendita",
+            "es": "en venta",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il logo",
+            "es": "el logotipo",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "capire",
+            "es": "entender / comprender",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "ringraziare",
+            "es": "agradecer",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "di niente",
+            "es": "de nada",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "il problema",
+            "es": "el problema",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "funzionare",
+            "es": "funcionar",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "grazie mille",
+            "es": "muchas gracias",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "mi dica",
+            "es": "dígame",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "spegnere",
+            "es": "apagar",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "qualcuno",
+            "es": "alguien",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "controllare",
+            "es": "comprobar / revisar",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "prego",
+            "es": "de nada / por favor",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "si immagini",
+            "es": "imagínese",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "rompersi",
+            "es": "romperse",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "gocciolare",
+            "es": "gotear",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "finire",
+            "es": "terminar / acabar",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "mancare",
+            "es": "faltar",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la carta igienica",
+            "es": "el papel higiénico",
+            "cat": "Lezione 5",
+            "learned": false
+      },
+      {
+            "it": "la saponetta",
+            "es": "la pastilla de jabón",
+            "cat": "Lezione 5",
             "learned": false
       }
 ];
 
-    // Use a new storage key so the updated Nuovo Espresso Plus 1 list loads immediately
+    // استخدمنا مفتاح تخزين جديد عشان كل الكلمات الجديدة (Lezioni 1-5) تظهر فوراً
     const STORAGE_KEY = "it_es_words_v2";
     let words = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultWords;
     let cardIndex = 0;
@@ -3154,48 +3799,51 @@
       if (id === "quiz") nextQuiz();
     }
 
-    function getFilteredWords() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const cat = document.getElementById("catFilter").value;
-      return words.filter(w => {
-        const matchCat = !cat || cat === "الكل" || w.cat === cat;
-        const matchQ = w.it.toLowerCase().includes(q) ||
-                       w.es.toLowerCase().includes(q) ||
-                       (w.ex && w.ex.toLowerCase().includes(q));
-        return matchCat && matchQ;
-      });
+    function updateCategories() {
+      const sel = document.getElementById("catFilter");
+      const current = sel.value;
+      const cats = ["الكل", ...new Set(words.map(w => w.cat))];
+      sel.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join("");
+      if (cats.includes(current)) sel.value = current;
+    }
+
+    function escapeAttr(str) {
+      return str.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     function renderList() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("catFilter").value;
       const listEl = document.getElementById("wordList");
-      const filtered = getFilteredWords();
+
+      const filtered = words.filter(w => {
+        const matchCat = !cat || cat === "الكل" || w.cat === cat;
+        const matchQ = w.it.toLowerCase().includes(q) || w.es.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
 
       listEl.innerHTML = filtered.map(w => {
         const idx = words.indexOf(w);
-        const isVerb = w.cat === "أفعال";
-        const badgeClass = w.cat === "كلمات" ? "badge cat-word" : "badge";
         return `
-          <div class="word-row ${w.learned ? "learned" : ""} ${isVerb ? "is-verb" : ""}">
-            <div class="row-top">
-              <div class="pair">
-                <span class="it-word">${w.it}</span>
-                <span class="sep">↔</span>
-                <span class="es-word">${w.es}</span>
-              </div>
-              <span class="${badgeClass}">${w.cat}</span>
+          <div class="word-row ${w.learned ? "learned" : ""}">
+            <div class="pair">
+              <div class="it-word">${w.it}</div>
+              <div class="es-word">${w.es}</div>
+            </div>
+            <div class="right-side">
+              <span class="badge">${w.cat}</span>
               <div class="actions">
-                <button class="icon-btn" title="نطق" onclick="speakText('${w.it.replace(/'/g, "\'")}')">🔊</button>
+                <button class="icon-btn" title="نطق" onclick="speakText('${escapeAttr(w.it)}')">🔊</button>
                 <button class="icon-btn" title="تم الحفظ" onclick="toggleLearned(${idx})">${w.learned ? "✓" : "○"}</button>
                 <button class="icon-btn" title="حذف" onclick="deleteWord(${idx})">🗑️</button>
               </div>
             </div>
-            ${w.ex ? `<div class="ex-line">💡 ${w.ex}</div>` : ""}
           </div>
         `;
       }).join("");
 
       const learnedCount = words.filter(w => w.learned).length;
-      document.getElementById("listStats").textContent = `عرض ${filtered.length} | حفظت ${learnedCount} من أصل ${words.length} عنصر`;
+      document.getElementById("listStats").textContent = `حفظت ${learnedCount} من أصل ${words.length} كلمة`;
     }
 
     function toggleLearned(idx) {
@@ -3207,6 +3855,7 @@
     function deleteWord(idx) {
       words.splice(idx, 1);
       save();
+      updateCategories();
       renderList();
     }
 
@@ -3214,11 +3863,11 @@
       e.preventDefault();
       const it = document.getElementById("newIt").value.trim();
       const es = document.getElementById("newEs").value.trim();
-      const cat = document.getElementById("newCat").value;
-      const ex = document.getElementById("newEx").value.trim();
+      const cat = document.getElementById("newCat").value.trim() || "كلمات مضافة";
       if (!it || !es) return;
-      words.unshift({ it, es, cat, sub: "مضاف يدوياً", ex, learned: false });
+      words.unshift({ it, es, cat, learned: false });
       save();
+      updateCategories();
       renderList();
       e.target.reset();
       alert("تمت إضافة الكلمة بنجاح!");
@@ -3234,16 +3883,14 @@
 
     // Flashcards
     function renderCard() {
-      const pool = getFilteredWords();
-      if (pool.length === 0) return;
-      cardIndex = cardIndex % pool.length;
-      const w = pool[cardIndex];
+      if (words.length === 0) return;
+      cardIndex = cardIndex % words.length;
+      const w = words[cardIndex];
       const card = document.getElementById("flashcard");
       card.classList.toggle("flipped", cardFlipped);
-      document.getElementById("cardLang").textContent = cardFlipped ? "ESPAÑOL" : `ITALIANO (${w.cat})`;
+      document.getElementById("cardLang").textContent = cardFlipped ? "ESPAÑOL" : "ITALIANO";
       document.getElementById("cardText").textContent = cardFlipped ? w.es : w.it;
-      document.getElementById("cardEx").textContent = cardFlipped && w.ex ? `💡 ${w.ex}` : "";
-      document.getElementById("cardStats").textContent = `بطاقة ${cardIndex + 1} من ${pool.length}`;
+      document.getElementById("cardStats").textContent = `بطاقة ${cardIndex + 1} من ${words.length} (${w.cat})`;
     }
 
     function flipCard() {
@@ -3253,47 +3900,38 @@
 
     function nextCard() {
       cardFlipped = false;
-      cardIndex = (cardIndex + 1);
+      cardIndex = (cardIndex + 1) % words.length;
       renderCard();
     }
 
     function markCardLearned() {
-      const pool = getFilteredWords();
-      if (pool.length === 0) return;
-      const w = pool[cardIndex % pool.length];
-      const realIdx = words.indexOf(w);
-      if (realIdx !== -1) {
-        words[realIdx].learned = true;
-        save();
-        renderList();
-      }
+      words[cardIndex].learned = true;
+      save();
+      renderList();
       nextCard();
     }
 
     function speakCurrentCard() {
-      const pool = getFilteredWords();
-      if (pool.length === 0) return;
-      speakText(pool[cardIndex % pool.length].it);
+      speakText(words[cardIndex].it);
     }
 
     // Quiz
     function nextQuiz() {
-      const pool = getFilteredWords();
-      if (pool.length < 4) return;
-      currentQuizWord = pool[Math.floor(Math.random() * pool.length)];
+      if (words.length < 4) return;
+      currentQuizWord = words[Math.floor(Math.random() * words.length)];
       document.getElementById("quizWord").textContent = currentQuizWord.it;
       document.getElementById("quizFeedback").textContent = "";
 
       const options = [currentQuizWord];
       while (options.length < 4) {
-        const rand = pool[Math.floor(Math.random() * pool.length)];
+        const rand = words[Math.floor(Math.random() * words.length)];
         if (!options.includes(rand)) options.push(rand);
       }
       options.sort(() => Math.random() - 0.5);
 
       const optsEl = document.getElementById("quizOptions");
       optsEl.innerHTML = options.map(o => `
-        <button class="opt-btn" onclick="checkQuiz(this, '${o.es.replace(/'/g, "\'")}')">${o.es}</button>
+        <button class="opt-btn" onclick="checkQuiz(this, '${escapeAttr(o.es)}')">${o.es}</button>
       `).join("");
     }
 
@@ -3322,6 +3960,7 @@
       window.speechSynthesis.speak(utter);
     }
 
+    updateCategories();
     renderList();
 
     if ("serviceWorker" in navigator) {
